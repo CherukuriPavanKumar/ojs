@@ -12,7 +12,9 @@
     <!-- ================================================================= -->
     <!-- 1. VERIDICA NAVY & GOLD DISCOVERY HERO SECTION                    -->
     <!-- ================================================================= -->
-    <section class="veridica-hero-discovery" role="region" aria-label="Discover world-class research">
+    <section class="veridica-hero-discovery" id="veridicaHeroSection" role="region" aria-label="Discover world-class research">
+        <canvas id="veridicaHeroCanvas" class="veridica-hero-canvas" aria-hidden="true"></canvas>
+
         <div class="veridica-hero-inner">
             <div class="veridica-hero-left">
                 <h1 class="veridica-hero-headline">Discover world-class research</h1>
@@ -31,73 +33,34 @@
                 </form>
             </div>
 
-            <!-- Veridica 3D Layered Isometric Documents Graphic -->
-            <div class="veridica-hero-right" aria-hidden="true">
-                <div class="veridica-iso-graphic">
-                    <svg viewBox="0 0 340 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="veridica-iso-svg">
-                        <defs>
-                            <radialGradient id="vBackdropGlow" cx="65%" cy="40%" r="55%">
-                                <stop offset="0%" stop-color="#E8C97A" stop-opacity="0.85"/>
-                                <stop offset="50%" stop-color="#C9A84C" stop-opacity="0.4"/>
-                                <stop offset="100%" stop-color="#001F3F" stop-opacity="0"/>
-                            </radialGradient>
-                            <linearGradient id="docGreen" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#52B788"/>
-                                <stop offset="100%" stop-color="#1B4D3E"/>
-                            </linearGradient>
-                            <linearGradient id="docGold" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#F5DF9E"/>
-                                <stop offset="40%" stop-color="#E5C37A"/>
-                                <stop offset="100%" stop-color="#C99A46"/>
-                            </linearGradient>
-                            <linearGradient id="docRoyal" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#38BDF8"/>
-                                <stop offset="100%" stop-color="#0284C7"/>
-                            </linearGradient>
-                            <linearGradient id="docNavy" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#00509E"/>
-                                <stop offset="60%" stop-color="#003366"/>
-                                <stop offset="100%" stop-color="#001F3F"/>
-                            </linearGradient>
-                            <filter id="vDocShadow" x="-15%" y="-15%" width="140%" height="140%">
-                                <feDropShadow dx="-6" dy="10" stdDeviation="8" flood-color="#001226" flood-opacity="0.45"/>
-                            </filter>
-                        </defs>
-
-                        <path d="M140 30 C220 -10, 310 20, 330 90 C350 160, 300 240, 220 250 C140 260, 110 210, 90 160 C70 110, 90 60, 140 30 Z" fill="url(#vBackdropGlow)" />
-
-                        <g filter="url(#vDocShadow)">
-                            <path d="M 190 40 L 290 60 L 260 170 L 160 150 Z" fill="url(#docGreen)"/>
-                            <path d="M 190 40 L 195 48 L 165 158 L 160 150 Z" fill="#133527" opacity="0.6"/>
-                            <rect x="200" y="70" width="60" height="6" rx="3" fill="#FFFFFF" opacity="0.8"/>
-                            <rect x="200" y="85" width="45" height="4" rx="2" fill="#FFFFFF" opacity="0.6"/>
-                        </g>
-
-                        <g filter="url(#vDocShadow)">
-                            <path d="M 165 65 L 265 85 L 235 195 L 135 175 Z" fill="url(#docGold)"/>
-                            <path d="M 165 65 L 170 73 L 140 183 L 135 175 Z" fill="#8C651E" opacity="0.6"/>
-                            <rect x="175" y="95" width="60" height="6" rx="3" fill="#FFFFFF" opacity="0.9"/>
-                            <rect x="175" y="110" width="45" height="4" rx="2" fill="#FFFFFF" opacity="0.7"/>
-                        </g>
-
-                        <g filter="url(#vDocShadow)">
-                            <path d="M 140 90 L 240 110 L 210 220 L 110 200 Z" fill="url(#docRoyal)"/>
-                            <path d="M 140 90 L 145 98 L 115 208 L 110 200 Z" fill="#0369A1" opacity="0.6"/>
-                            <rect x="150" y="120" width="60" height="6" rx="3" fill="#FFFFFF" opacity="0.8"/>
-                            <rect x="150" y="135" width="40" height="4" rx="2" fill="#FFFFFF" opacity="0.6"/>
-                        </g>
-
-                        <g filter="url(#vDocShadow)">
-                            <path d="M 115 115 L 215 135 L 185 245 L 85 225 Z" fill="url(#docNavy)"/>
-                            <path d="M 115 115 L 120 123 L 90 233 L 85 225 Z" fill="#001428" opacity="0.7"/>
-                            <rect x="125" y="145" width="60" height="6" rx="3" fill="#E8C97A" opacity="0.95"/>
-                            <rect x="125" y="160" width="45" height="4" rx="2" fill="#FFFFFF" opacity="0.7"/>
-                            <rect x="125" y="172" width="35" height="4" rx="2" fill="#FFFFFF" opacity="0.7"/>
-                        </g>
-                    </svg>
+            <!-- Interactive 3D Globe Stage + Quick Discipline Orbit Links -->
+            <div class="veridica-hero-right" id="veridicaGlobeStage">
+                <div class="veridica-globe-labels" aria-label="Featured research domains">
+                    <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search" op="search"}?query=Autonomous" class="veridica-orbit-chip veridica-chip-1" data-cluster="0">
+                        <span class="veridica-chip-dot"></span>
+                        <span>Autonomous AI</span>
+                    </a>
+                    <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search" op="search"}?query=Genomic" class="veridica-orbit-chip veridica-chip-2" data-cluster="1">
+                        <span class="veridica-chip-dot"></span>
+                        <span>Genomics</span>
+                    </a>
+                    <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search" op="search"}?query=Quantum" class="veridica-orbit-chip veridica-chip-3" data-cluster="2">
+                        <span class="veridica-chip-dot"></span>
+                        <span>Quantum</span>
+                    </a>
+                    <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search" op="search"}?query=Cryptographic" class="veridica-orbit-chip veridica-chip-4" data-cluster="3">
+                        <span class="veridica-chip-dot"></span>
+                        <span>Post-Quantum Crypto</span>
+                    </a>
                 </div>
             </div>
         </div>
+
+        <button type="button" class="veridica-motion-toggle" id="veridicaMotionToggle" aria-label="Pause background animation" title="Pause background animation">
+            <svg class="v-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            <svg class="v-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><polygon points="6,4 20,12 6,20"/></svg>
+            <span class="v-motion-label">Pause</span>
+        </button>
     </section>
 
 
@@ -572,21 +535,42 @@
     -webkit-font-smoothing: antialiased !important;
 }
 
-/* 1. VERIDICA HERO DISCOVERY (NAVY & GOLD PALETTE) */
+/* 1. VERIDICA HERO DISCOVERY (NAVY & GOLD PALETTE + 3D CANVAS) */
 .veridica-hero-discovery {
-    background: radial-gradient(circle at 82% 28%, rgba(201, 168, 76, 0.22) 0%, transparent 55%), linear-gradient(135deg, #001428 0%, #002244 45%, #003366 80%, #0B4F8A 100%);
-    padding: 56px 24px 64px;
+    background: radial-gradient(circle at 78% 46%, rgba(201, 168, 76, 0.16) 0%, transparent 52%), linear-gradient(135deg, #001022 0%, #001F3F 48%, #003366 85%, #08427B 100%);
+    padding: 68px 24px 72px;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
     position: relative;
     overflow: hidden;
+    cursor: grab;
+}
+
+.veridica-hero-discovery:active {
+    cursor: grabbing;
+}
+
+.veridica-hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+    pointer-events: none;
 }
 
 .veridica-hero-inner {
+    width: 100%;
     max-width: 1240px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 40px;
+    position: relative;
+    z-index: 2;
 }
 
 .veridica-hero-left {
@@ -669,18 +653,102 @@
 }
 
 .veridica-hero-right {
-    flex: 0 0 360px;
+    flex: 0 0 460px;
+    height: 290px;
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 1;
+    z-index: 2;
+    pointer-events: none;
 }
 
-.veridica-iso-svg {
+.veridica-globe-labels {
+    position: relative;
     width: 100%;
-    max-width: 360px;
-    height: auto;
-    filter: drop-shadow(0 14px 32px rgba(0, 18, 38, 0.4));
+    height: 100%;
+}
+
+.veridica-orbit-chip {
+    position: absolute;
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(0, 18, 38, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(201, 168, 76, 0.42);
+    color: #F8FAFC !important;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0, 10, 24, 0.38);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.veridica-orbit-chip:hover {
+    transform: translateY(-2px) scale(1.03);
+    border-color: #E8C97A;
+    background: rgba(0, 31, 63, 0.92);
+    color: #E8C97A !important;
+}
+
+.veridica-chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #E8C97A;
+    box-shadow: 0 0 8px rgba(232, 201, 122, 0.85);
+}
+
+.veridica-chip-1 { top: 20px; left: 26px; }
+.veridica-chip-2 { top: 34px; right: 12px; }
+.veridica-chip-3 { bottom: 30px; left: 14px; }
+.veridica-chip-4 { bottom: 18px; right: 6px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .veridica-chip-1 { animation: vChipDrift 6.0s ease-in-out infinite; }
+    .veridica-chip-2 { animation: vChipDrift 6.8s ease-in-out 0.9s infinite; }
+    .veridica-chip-3 { animation: vChipDrift 6.4s ease-in-out 1.6s infinite; }
+    .veridica-chip-4 { animation: vChipDrift 7.0s ease-in-out 0.4s infinite; }
+}
+
+.veridica-hero-discovery.is-paused .veridica-orbit-chip {
+    animation-play-state: paused !important;
+}
+
+@keyframes vChipDrift {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+}
+
+.veridica-motion-toggle {
+    position: absolute;
+    right: 18px;
+    bottom: 14px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(0, 18, 38, 0.58);
+    border: 1px solid rgba(201, 168, 76, 0.32);
+    color: rgba(241, 245, 249, 0.85);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.veridica-motion-toggle:hover {
+    background: rgba(0, 31, 63, 0.88);
+    border-color: #E8C97A;
+    color: #E8C97A;
 }
 
 /* MAIN LAYOUT WRAPPER */
@@ -1290,5 +1358,496 @@
 }
 {/literal}
 </style>
+
+<script>
+{literal}
+(function() {
+    var hero = document.getElementById('veridicaHeroSection');
+    var canvas = document.getElementById('veridicaHeroCanvas');
+    var stage = document.getElementById('veridicaGlobeStage');
+    var toggleBtn = document.getElementById('veridicaMotionToggle');
+    if (!hero || !canvas) return;
+
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var paused = reducedMotion;
+    var rafId = null;
+
+    var width = 0, height = 0, dpr = 1;
+    var cx = 0, cy = 0, globeRadius = 128;
+
+    // 3D Fibonacci Lattice Points
+    var N = 136;
+    var nodes = [];
+    var goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < N; i++) {
+        var y = 1 - (i / (N - 1)) * 2;
+        var r = Math.sqrt(1 - y * y);
+        var theta = goldenAngle * i;
+        nodes.push({
+            x: Math.cos(theta) * r,
+            y: y,
+            z: Math.sin(theta) * r,
+            isHub: (i % 7 === 0),
+            cluster: i % 4,
+            pulse: Math.random() * Math.PI * 2
+        });
+    }
+
+    // Precompute neighbor edges for crisp geodesic wireframe
+    var edges = [];
+    for (var a = 0; a < N; a++) {
+        for (var b = a + 1; b < N; b++) {
+            var dx = nodes[a].x - nodes[b].x;
+            var dy = nodes[a].y - nodes[b].y;
+            var dz = nodes[a].z - nodes[b].z;
+            var distSq = dx * dx + dy * dy + dz * dz;
+            if (distSq < 0.24) {
+                edges.push([a, b, nodes[a].isHub || nodes[b].isHub]);
+            }
+        }
+    }
+
+    // Subtle atmospheric stars across hero backdrop
+    var bgStars = [];
+    for (var s = 0; s < 48; s++) {
+        bgStars.push({
+            rx: Math.random(),
+            ry: Math.random(),
+            size: 0.7 + Math.random() * 1.4,
+            speedX: (Math.random() - 0.5) * 0.00018,
+            speedY: (Math.random() - 0.5) * 0.00014,
+            alpha: 0.14 + Math.random() * 0.25,
+            gold: (s % 4 === 0)
+        });
+    }
+
+    // Animated citation signal pulses traveling along sphere arcs
+    var signals = [];
+    var ripples = [];
+    var hubIndices = nodes.map(function(n, idx) { return n.isHub ? idx : -1; }).filter(function(idx) { return idx >= 0; });
+
+    function spawnSignal() {
+        if (hubIndices.length < 2) return;
+        var i1 = hubIndices[Math.floor(Math.random() * hubIndices.length)];
+        var i2 = hubIndices[Math.floor(Math.random() * hubIndices.length)];
+        if (i1 === i2) i2 = (i1 + 3) % N;
+        signals.push({ from: i1, to: i2, t: 0, speed: 0.012 + Math.random() * 0.008 });
+    }
+    for (var k = 0; k < 4; k++) spawnSignal();
+
+    // 3D Orbital Astrolabe Rings
+    var rings = [
+        { tiltX: 0.55, tiltZ: -0.32, scale: 1.24, speed: 0.35, color: 'rgba(232, 201, 122, 0.34)', dotColor: '#E8C97A' },
+        { tiltX: -0.48, tiltZ: 0.46, scale: 1.38, speed: -0.24, color: 'rgba(125, 211, 252, 0.24)', dotColor: '#7DD3FC' },
+        { tiltX: 1.18, tiltZ: 0.15, scale: 1.15, speed: 0.45, color: 'rgba(201, 168, 76, 0.22)', dotColor: '#F5DF9E' }
+    ];
+
+    // Interactive rotation & mouse parallax state
+    var rotY = 0.4;
+    var rotX = 0.22;
+    var velY = 0.0032;
+    var velX = 0;
+    var targetTiltX = 0, targetTiltY = 0;
+    var activeCluster = -1;
+    var mouseX = -9999, mouseY = -9999;
+    var dragging = false, lastDragX = 0, lastDragY = 0;
+    var time = 0;
+
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var rect = hero.getBoundingClientRect();
+        width = Math.max(rect.width, 320);
+        height = Math.max(rect.height, 260);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (stage && window.innerWidth > 768) {
+            var stageRect = stage.getBoundingClientRect();
+            cx = (stageRect.left - rect.left) + stageRect.width * 0.5;
+            cy = (stageRect.top - rect.top) + stageRect.height * 0.5;
+            globeRadius = Math.min(stageRect.width * 0.30, 126);
+        } else {
+            cx = width * 0.5;
+            cy = height * 0.52;
+            globeRadius = Math.min(width, height) * 0.34;
+        }
+    }
+
+    function rotatePoint(p, rx, ry) {
+        // Y rotation
+        var cosY = Math.cos(ry), sinY = Math.sin(ry);
+        var x1 = p.x * cosY - p.z * sinY;
+        var z1 = p.z * cosY + p.x * sinY;
+        // X rotation
+        var cosX = Math.cos(rx), sinX = Math.sin(rx);
+        var y2 = p.y * cosX - z1 * sinX;
+        var z2 = z1 * cosX + p.y * sinX;
+        return { x: x1, y: y2, z: z2 };
+    }
+
+    function project(pt) {
+        var fov = 3.2;
+        var depth = fov / (fov - pt.z);
+        return {
+            px: cx + pt.x * globeRadius * depth,
+            py: cy + pt.y * globeRadius * depth,
+            z: pt.z,
+            scale: depth
+        };
+    }
+
+    function drawFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Subtle radial aura centered on 3D globe (deep navy-gold blend, zero hard border)
+        var aura = ctx.createRadialGradient(cx, cy, globeRadius * 0.15, cx, cy, globeRadius * 1.95);
+        aura.addColorStop(0, 'rgba(11, 79, 138, 0.34)');
+        aura.addColorStop(0.55, 'rgba(201, 168, 76, 0.08)');
+        aura.addColorStop(1, 'rgba(0, 16, 34, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, width, height);
+
+        // 2. Drifting atmospheric background stars
+        for (var s = 0; s < bgStars.length; s++) {
+            var st = bgStars[s];
+            if (!paused) {
+                st.rx = (st.rx + st.speedX + 1) % 1;
+                st.ry = (st.ry + st.speedY + 1) % 1;
+            }
+            var sx = st.rx * width;
+            var sy = st.ry * height;
+            ctx.beginPath();
+            ctx.arc(sx, sy, st.size, 0, Math.PI * 2);
+            ctx.fillStyle = st.gold
+                ? 'rgba(232, 201, 122, ' + st.alpha + ')'
+                : 'rgba(186, 230, 253, ' + st.alpha + ')';
+            ctx.fill();
+
+            if (mouseX > 0) {
+                var mdx = sx - mouseX, mdy = sy - mouseY;
+                var mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+                if (mdist < 120) {
+                    ctx.beginPath();
+                    ctx.moveTo(sx, sy);
+                    ctx.lineTo(mouseX, mouseY);
+                    ctx.strokeStyle = 'rgba(232, 201, 122, ' + ((1 - mdist / 120) * 0.18) + ')';
+                    ctx.lineWidth = 0.7;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        // Skip globe on very narrow mobile where stage is hidden
+        if (window.innerWidth <= 768) return;
+
+        var rx = rotX + targetTiltX;
+        var ry = rotY + targetTiltY;
+
+        // 3. Draw 3D orbital rings (back half, then front half after globe)
+        var projected = new Array(N);
+        for (var i = 0; i < N; i++) {
+            var rpt = rotatePoint(nodes[i], rx, ry);
+            projected[i] = project(rpt);
+            projected[i].node = nodes[i];
+        }
+
+        // Back orbital arcs
+        for (var rIdx = 0; rIdx < rings.length; rIdx++) {
+            var ring = rings[rIdx];
+            var steps = 72;
+            var prev = null;
+            for (var k = 0; k <= steps; k++) {
+                var ang = (k / steps) * Math.PI * 2;
+                var raw = { x: Math.cos(ang) * ring.scale, y: 0, z: Math.sin(ang) * ring.scale };
+                var rp = rotatePoint(raw, ring.tiltX + targetTiltX * 0.5, ring.tiltZ + time * ring.speed * 0.25);
+                var pj = project(rp);
+                if (prev && (pj.z < 0 || prev.z < 0)) {
+                    ctx.beginPath();
+                    ctx.moveTo(prev.px, prev.py);
+                    ctx.lineTo(pj.px, pj.py);
+                    ctx.strokeStyle = ring.color;
+                    ctx.lineWidth = 0.9;
+                    ctx.stroke();
+                }
+                prev = pj;
+            }
+        }
+
+        // 4. Geodesic mesh edges
+        for (var e = 0; e < edges.length; e++) {
+            var pA = projected[edges[e][0]];
+            var pB = projected[edges[e][1]];
+            var avgZ = (pA.z + pB.z) * 0.5;
+            var vis = Math.max(0.06, Math.min(1, (avgZ + 1.1) * 0.52));
+            var isGoldEdge = edges[e][2];
+            var highlighted = (activeCluster >= 0 && (pA.node.cluster === activeCluster || pB.node.cluster === activeCluster));
+
+            ctx.beginPath();
+            ctx.moveTo(pA.px, pA.py);
+            ctx.lineTo(pB.px, pB.py);
+            if (highlighted) {
+                ctx.strokeStyle = 'rgba(232, 201, 122, ' + (vis * 0.72) + ')';
+                ctx.lineWidth = 1.15;
+            } else if (isGoldEdge) {
+                ctx.strokeStyle = 'rgba(201, 168, 76, ' + (vis * 0.34) + ')';
+                ctx.lineWidth = 0.85;
+            } else {
+                ctx.strokeStyle = 'rgba(125, 211, 252, ' + (vis * 0.22) + ')';
+                ctx.lineWidth = 0.65;
+            }
+            ctx.stroke();
+        }
+
+        // 5. Depth-sorted vertices
+        var sorted = projected.slice().sort(function(u, v) { return u.z - v.z; });
+        for (var j = 0; j < sorted.length; j++) {
+            var pt = sorted[j];
+            var nd = pt.node;
+            var alpha = Math.max(0.14, Math.min(1, (pt.z + 1.05) * 0.56));
+            var isFocused = (activeCluster >= 0 && nd.cluster === activeCluster);
+            var baseSize = nd.isHub ? 2.8 : 1.45;
+            if (isFocused) baseSize *= 1.35;
+            var rad = baseSize * pt.scale;
+
+            if (nd.isHub || isFocused) {
+                var glowAlpha = alpha * (0.35 + 0.2 * Math.sin(time * 2.4 + nd.pulse));
+                ctx.beginPath();
+                ctx.arc(pt.px, pt.py, rad * 2.8, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(232, 201, 122, ' + glowAlpha + ')';
+                ctx.fill();
+            }
+
+            ctx.beginPath();
+            ctx.arc(pt.px, pt.py, rad, 0, Math.PI * 2);
+            ctx.fillStyle = (nd.isHub || isFocused)
+                ? 'rgba(245, 223, 158, ' + alpha + ')'
+                : 'rgba(186, 230, 253, ' + (alpha * 0.85) + ')';
+            ctx.fill();
+        }
+
+        // 6. Citation signal pulses sweeping across great-circle-like arcs
+        for (var sg = signals.length - 1; sg >= 0; sg--) {
+            var sig = signals[sg];
+            if (!paused) sig.t += sig.speed;
+            if (sig.t >= 1) {
+                var dest = projected[sig.to];
+                if (dest.z > -0.2) {
+                    ripples.push({ x: dest.px, y: dest.py, r: 3, alpha: 0.85 });
+                }
+                signals.splice(sg, 1);
+                spawnSignal();
+                continue;
+            }
+            var n1 = nodes[sig.from], n2 = nodes[sig.to];
+            // Spherical slerp-like midpoint with subtle lift
+            var mx = n1.x + (n2.x - n1.x) * sig.t;
+            var my = n1.y + (n2.y - n1.y) * sig.t;
+            var mz = n1.z + (n2.z - n1.z) * sig.t;
+            var mlen = Math.sqrt(mx * mx + my * my + mz * mz) || 1;
+            var lift = 1 + 0.14 * Math.sin(sig.t * Math.PI);
+            var sp = project(rotatePoint({ x: (mx / mlen) * lift, y: (my / mlen) * lift, z: (mz / mlen) * lift }, rx, ry));
+
+            if (sp.z > -0.35) {
+                var tailT = Math.max(0, sig.t - 0.14);
+                var tx = n1.x + (n2.x - n1.x) * tailT;
+                var ty = n1.y + (n2.y - n1.y) * tailT;
+                var tz = n1.z + (n2.z - n1.z) * tailT;
+                var tlen = Math.sqrt(tx * tx + ty * ty + tz * tz) || 1;
+                var tLift = 1 + 0.14 * Math.sin(tailT * Math.PI);
+                var tp = project(rotatePoint({ x: (tx / tlen) * tLift, y: (ty / tlen) * tLift, z: (tz / tlen) * tLift }, rx, ry));
+
+                var grad = ctx.createLinearGradient(tp.px, tp.py, sp.px, sp.py);
+                grad.addColorStop(0, 'rgba(232, 201, 122, 0)');
+                grad.addColorStop(1, 'rgba(255, 243, 196, 0.95)');
+                ctx.beginPath();
+                ctx.moveTo(tp.px, tp.py);
+                ctx.lineTo(sp.px, sp.py);
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 2.0;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(sp.px, sp.py, 2.8 * sp.scale, 0, Math.PI * 2);
+                ctx.fillStyle = '#FFF7D6';
+                ctx.fill();
+            }
+        }
+
+        // Arrival ripples
+        for (var rpIdx = ripples.length - 1; rpIdx >= 0; rpIdx--) {
+            var rip = ripples[rpIdx];
+            if (!paused) {
+                rip.r += 0.45;
+                rip.alpha -= 0.025;
+            }
+            if (rip.alpha <= 0) {
+                ripples.splice(rpIdx, 1);
+                continue;
+            }
+            ctx.beginPath();
+            ctx.arc(rip.x, rip.y, rip.r, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(232, 201, 122, ' + rip.alpha + ')';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+        }
+
+        // 7. Front orbital rings + orbiting satellite beacons
+        for (var r2 = 0; r2 < rings.length; r2++) {
+            var ring2 = rings[r2];
+            var steps2 = 72;
+            var prev2 = null;
+            for (var k2 = 0; k2 <= steps2; k2++) {
+                var ang2 = (k2 / steps2) * Math.PI * 2;
+                var raw2 = { x: Math.cos(ang2) * ring2.scale, y: 0, z: Math.sin(ang2) * ring2.scale };
+                var rp2 = rotatePoint(raw2, ring2.tiltX + targetTiltX * 0.5, ring2.tiltZ + time * ring2.speed * 0.25);
+                var pj2 = project(rp2);
+                if (prev2 && pj2.z >= 0 && prev2.z >= 0) {
+                    ctx.beginPath();
+                    ctx.moveTo(prev2.px, prev2.py);
+                    ctx.lineTo(pj2.px, pj2.py);
+                    ctx.strokeStyle = ring2.color;
+                    ctx.lineWidth = 1.1;
+                    ctx.stroke();
+                }
+                prev2 = pj2;
+            }
+
+            // Orbiting beacon dot on each ring
+            var satAng = time * ring2.speed + r2 * 2.1;
+            var satRaw = { x: Math.cos(satAng) * ring2.scale, y: 0, z: Math.sin(satAng) * ring2.scale };
+            var satProj = project(rotatePoint(satRaw, ring2.tiltX + targetTiltX * 0.5, ring2.tiltZ + time * ring2.speed * 0.25));
+            ctx.beginPath();
+            ctx.arc(satProj.px, satProj.py, 5.5, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(232, 201, 122, 0.22)';
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(satProj.px, satProj.py, 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = ring2.dotColor;
+            ctx.fill();
+        }
+    }
+
+    function tick() {
+        if (!paused) {
+            time += 0.016;
+            if (!dragging) {
+                rotY += velY;
+                rotX += velX;
+                velY += (0.0032 - velY) * 0.04;
+                velX *= 0.94;
+            }
+        }
+        drawFrame();
+        if (!paused) {
+            rafId = window.requestAnimationFrame(tick);
+        }
+    }
+
+    // Mouse / drag / cluster interactions
+    hero.addEventListener('pointermove', function(e) {
+        var rect = hero.getBoundingClientRect();
+        mouseX = e.clientX - rect.left;
+        mouseY = e.clientY - rect.top;
+        var normX = (mouseX / width) - 0.5;
+        var normY = (mouseY / height) - 0.5;
+        targetTiltY += (normX * 0.35 - targetTiltY) * 0.12;
+        targetTiltX += (normY * 0.25 - targetTiltX) * 0.12;
+
+        if (dragging) {
+            var dx = e.clientX - lastDragX;
+            var dy = e.clientY - lastDragY;
+            rotY += dx * 0.0065;
+            rotX += dy * 0.0045;
+            velY = dx * 0.0035;
+            velX = dy * 0.0025;
+            lastDragX = e.clientX;
+            lastDragY = e.clientY;
+            if (paused) drawFrame();
+        }
+    });
+
+    hero.addEventListener('pointerdown', function(e) {
+        if (e.target.closest('form, a, button, input')) return;
+        dragging = true;
+        lastDragX = e.clientX;
+        lastDragY = e.clientY;
+    });
+
+    window.addEventListener('pointerup', function() {
+        dragging = false;
+    });
+
+    hero.addEventListener('pointerleave', function() {
+        mouseX = -9999;
+        mouseY = -9999;
+        targetTiltX = 0;
+        targetTiltY = 0;
+    });
+
+    var chips = document.querySelectorAll('.veridica-orbit-chip');
+    chips.forEach(function(chip) {
+        chip.addEventListener('mouseenter', function() {
+            activeCluster = parseInt(chip.getAttribute('data-cluster'), 10);
+            if (paused) drawFrame();
+        });
+        chip.addEventListener('mouseleave', function() {
+            activeCluster = -1;
+            if (paused) drawFrame();
+        });
+    });
+
+    if (toggleBtn) {
+        function syncToggleUI() {
+            var pauseIcon = toggleBtn.querySelector('.v-icon-pause');
+            var playIcon = toggleBtn.querySelector('.v-icon-play');
+            var lbl = toggleBtn.querySelector('.v-motion-label');
+            if (paused) {
+                hero.classList.add('is-paused');
+                if (pauseIcon) pauseIcon.style.display = 'none';
+                if (playIcon) playIcon.style.display = 'inline-block';
+                if (lbl) lbl.textContent = 'Play';
+                toggleBtn.setAttribute('aria-label', 'Play background animation');
+                toggleBtn.setAttribute('title', 'Play background animation');
+            } else {
+                hero.classList.remove('is-paused');
+                if (pauseIcon) pauseIcon.style.display = 'inline-block';
+                if (playIcon) playIcon.style.display = 'none';
+                if (lbl) lbl.textContent = 'Pause';
+                toggleBtn.setAttribute('aria-label', 'Pause background animation');
+                toggleBtn.setAttribute('title', 'Pause background animation');
+            }
+        }
+        syncToggleUI();
+        toggleBtn.addEventListener('click', function() {
+            paused = !paused;
+            syncToggleUI();
+            if (!paused) {
+                if (rafId) window.cancelAnimationFrame(rafId);
+                rafId = window.requestAnimationFrame(tick);
+            } else {
+                if (rafId) window.cancelAnimationFrame(rafId);
+                drawFrame();
+            }
+        });
+    }
+
+    window.addEventListener('resize', function() {
+        resize();
+        drawFrame();
+    });
+
+    resize();
+    if (paused) {
+        drawFrame();
+    } else {
+        rafId = window.requestAnimationFrame(tick);
+    }
+})();
+{/literal}
+</script>
 
 {include file="frontend/components/footer.tpl"}
