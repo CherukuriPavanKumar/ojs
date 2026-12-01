@@ -1,128 +1,162 @@
 {**
- * templates/frontend/components/footer.tpl
- * Upgraded Veridica Academic Footer with Indexing Trust Seals, 4-Column Directory, and Diamond Open Access Notice
+ * plugins/themes/default/templates/frontend/components/footer.tpl
+ *
+ * Unified Veridica Journals Multi-Column Footer
+ * Rendered across the homepage and every inner page for consistent navigation.
  *}
 
-	</div><!-- pkp_structure_main -->
+			</div><!-- .pkp_structure_main -->
+		</div><!-- .pkp_structure_content -->
 
-	{* Sidebars *}
-	{if empty($isFullWidth)}
-		{capture assign="sidebarCode"}{call_hook name="Templates::Common::Sidebar"}{/capture}
-		{if $sidebarCode}
-			<div class="pkp_structure_sidebar left" role="complementary">
-				{$sidebarCode}
-			</div><!-- pkp_sidebar.left -->
-		{/if}
-	{/if}
-</div><!-- pkp_structure_content -->
+		<footer class="veridica-site-footer pkp_structure_footer_wrapper" role="contentinfo">
+			<a id="pkp_content_footer"></a>
 
-<footer class="pkp_structure_footer_wrapper veridica-global-footer" role="contentinfo">
-	<a id="pkp_content_footer"></a>
+			<div class="veridica-footer-top">
+				<div class="veridica-footer-col">
+					<h4 class="veridica-footer-heading">About</h4>
+					<ul class="veridica-footer-links">
+						<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}">About Veridica Journals</a></li>
+						<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}#open-access">Diamond Open Access Policy</a></li>
+						<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}#peer-review">Peer Review &amp; Editorial Integrity</a></li>
+						<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}#journal-metadata">Indexing, ISSN &amp; Preservation</a></li>
+						<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="current"}">Current Published Issue</a></li>
+						<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="archive"}">Complete Issue Archive</a></li>
+						<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="oai"}?verb=Identify" target="_blank" rel="noopener">OAI-PMH Metadata Repository</a></li>
+					</ul>
+				</div>
 
-	<!-- Top Indexing & Trust Seals Bar -->
-	<div class="v-footer-trust-strip">
-		<div class="v-footer-trust-inner">
-			<span class="v-trust-title"><i class="fas fa-certificate"></i> SCHOLARLY STANDARDS &amp; INFRASTRUCTURE</span>
-			<div class="v-trust-badges">
-				<div class="v-seal-badge"><i class="fas fa-fingerprint"></i> CROSSREF <span>Member</span></div>
-				<div class="v-seal-badge"><i class="fab fa-orcid"></i> ORCID <span>Integrated</span></div>
-				<div class="v-seal-badge"><i class="fas fa-lock-open"></i> OPEN ACCESS <span>Diamond</span></div>
-				<div class="v-seal-badge"><i class="fas fa-balance-scale"></i> COPE <span>Integrity</span></div>
-				<div class="v-seal-badge"><i class="fas fa-archive"></i> PKP PN <span>Preservation</span></div>
-			</div>
-		</div>
-	</div>
+				<div class="veridica-footer-col">
+					<h4 class="veridica-footer-heading">Information for</h4>
+					<ul class="veridica-footer-links">
+						<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="submissions"}">Authors &amp; Submission Guide</a></li>
+						<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="submissions"}#templates">LaTeX &amp; Word Templates</a></li>
+						<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="editorialMasthead"}">Editors &amp; Editorial Masthead</a></li>
+						<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}#peer-review">Peer Reviewers &amp; Ethics</a></li>
+						<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}#journal-metadata">Librarians &amp; Institutions</a></li>
+						<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search"}">Researchers &amp; Article Search</a></li>
+						<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="contact"}">Contact Editorial Office</a></li>
+					</ul>
+				</div>
 
-	<!-- 4-Column Main Footer Directory -->
-	<div class="veridica-mega-footer">
-		<div class="v-footer-col v-footer-col-brand">
-			<div class="v-footer-brand-header">
-				<div class="v-brand-icon"><i class="fas fa-scroll"></i></div>
-				<div>
-					<h3>{$currentJournal->getLocalizedName()|escape}</h3>
-					<div class="v-brand-tagline">SCHOLARLY PEER-REVIEWED PUBLICATION</div>
+				<div class="veridica-footer-col veridica-footer-col-social">
+					<h4 class="veridica-footer-heading">Journal Infrastructure</h4>
+					<p class="veridica-footer-blurb">
+						Peer-reviewed Diamond Open Access publishing with zero APCs, permanent Crossref DOIs, and CC BY 4.0 licensing.
+					</p>
+					{if $currentJournal && ($currentJournal->getData('onlineIssn') || $currentJournal->getData('printIssn'))}
+						<div class="veridica-footer-issn-row">
+							{if $currentJournal->getData('onlineIssn')}
+								<span class="veridica-footer-issn">e-ISSN {$currentJournal->getData('onlineIssn')|escape}</span>
+							{/if}
+							{if $currentJournal->getData('printIssn')}
+								<span class="veridica-footer-issn">p-ISSN {$currentJournal->getData('printIssn')|escape}</span>
+							{/if}
+						</div>
+					{/if}
+					<div class="veridica-social-row">
+						<a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="submissions"}" class="veridica-social-btn" aria-label="Submit Manuscript" title="Submit Manuscript">
+							<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+						</a>
+						<a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search"}" class="veridica-social-btn" aria-label="Search Archive" title="Search Archive">
+							<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+						</a>
+						<a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="contact"}" class="veridica-social-btn" aria-label="Contact Editorial Office" title="Contact Editorial Office">
+							<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+						</a>
+						<a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="oai"}?verb=Identify" target="_blank" rel="noopener" class="veridica-social-btn" aria-label="OAI-PMH Feed" title="OAI-PMH Metadata">
+							<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
+						</a>
+					</div>
 				</div>
 			</div>
-			<p>An international Diamond Open Access journal dedicated to the rigorous, rapid dissemination of peer-reviewed research across frontier science and scholarly inquiry.</p>
-			
-			{if $currentJournal->getData('onlineIssn') || $currentJournal->getData('printIssn')}
-			<div class="v-issn-pill-group">
-				{if $currentJournal->getData('onlineIssn')}<span class="v-issn-pill"><i class="fas fa-barcode"></i> e-ISSN: <strong>{$currentJournal->getData('onlineIssn')|escape}</strong></span>{/if}
-				{if $currentJournal->getData('printIssn')}<span class="v-issn-pill"><i class="fas fa-book-open"></i> p-ISSN: <strong>{$currentJournal->getData('printIssn')|escape}</strong></span>{/if}
+
+			<div class="veridica-footer-bottom">
+				<div class="veridica-footer-bottom-links">
+					<a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}">About Veridica</a>
+					<span>&bull;</span>
+					<a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="contact"}">Contact us</a>
+					<span>&bull;</span>
+					<a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="privacy"}">Privacy Policy</a>
+					<span>&bull;</span>
+					<a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="privacy"}#data-protection">Data Governance</a>
+					<span>&bull;</span>
+					<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 Open Access</a>
+				</div>
+				<div class="veridica-footer-copyright">
+					Copyright &copy; {$smarty.now|date_format:"%Y"} by Veridica Publishing Group. All rights reserved.
+				</div>
 			</div>
-			{/if}
 
-			<div class="v-social-icons">
-				<a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="submissions"}" aria-label="Submissions" title="Submissions"><i class="fas fa-upload"></i></a>
-				<a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="current"}" aria-label="Current Issue" title="Current Issue"><i class="fas fa-book"></i></a>
-				<a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search"}" aria-label="Search" title="Search"><i class="fas fa-search"></i></a>
-				<a href="https://orcid.org" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><i class="fab fa-orcid"></i></a>
-			</div>
-		</div>
+			<button type="button" class="veridica-back-to-top" id="veridicaBackToTop" aria-label="Back to top">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+			</button>
+		</footer>
 
-		<div class="v-footer-col">
-			<h4>Discover &amp; Explore</h4>
-			<ul>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="current"}"><i class="fas fa-chevron-right"></i> Current Issue</a></li>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="archive"}"><i class="fas fa-chevron-right"></i> Past Issue Archive</a></li>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search"}"><i class="fas fa-chevron-right"></i> Advanced Search Console</a></li>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="submissions"}"><i class="fas fa-chevron-right"></i> Submit Manuscript</a></li>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}"><i class="fas fa-chevron-right"></i> About {$currentJournal->getLocalizedName()|escape}</a></li>
-			</ul>
-		</div>
+	</div><!-- .pkp_structure_page -->
 
-		<div class="v-footer-col">
-			<h4>Authors &amp; Reviewers</h4>
-			<ul>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="submissions"}"><i class="fas fa-chevron-right"></i> Author Guidelines</a></li>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="submission"}"><i class="fas fa-chevron-right"></i> Submit Manuscript Online</a></li>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="editorialPolicies"}"><i class="fas fa-chevron-right"></i> Peer Review Process</a></li>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="openAccess"}"><i class="fas fa-chevron-right"></i> Diamond Open Access Policy</a></li>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="ethics"}"><i class="fas fa-chevron-right"></i> COPE Publication Ethics</a></li>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="reviewerGuidelines"}"><i class="fas fa-chevron-right"></i> Reviewer Recognition &amp; Guide</a></li>
-			</ul>
-		</div>
+	<script>
+	{literal}
+	(function() {
+		document.addEventListener('DOMContentLoaded', function() {
+			var topBtn = document.getElementById('veridicaBackToTop');
+			if (topBtn) {
+				topBtn.addEventListener('click', function() {
+					window.scrollTo({ top: 0, behavior: 'smooth' });
+				});
+			}
 
-		<div class="v-footer-col">
-			<h4>Governance &amp; Contact</h4>
-			<ul>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}"><i class="fas fa-chevron-right"></i> About the Journal</a></li>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="editorialMasthead"}"><i class="fas fa-chevron-right"></i> Editorial Board &amp; Masthead</a></li>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="privacy"}"><i class="fas fa-chevron-right"></i> Privacy &amp; Data Governance</a></li>
-				<li><a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="contact"}"><i class="fas fa-chevron-right"></i> Contact Editorial Office</a></li>
-			</ul>
-			<div class="v-footer-contact-snippet">
-				{if $currentJournal->getData('contactEmail')}
-				<div class="v-contact-line"><i class="fas fa-envelope"></i> <span>{$currentJournal->getData('contactEmail')|escape}</span></div>
-				{/if}
-				<div class="v-contact-line"><i class="fas fa-clock"></i> <span>Response time: &le; 48 hrs</span></div>
-			</div>
-		</div>
-	</div>
+			var mobileToggle = document.getElementById('veridicaMobileNavToggle');
+			var mainNav = document.getElementById('veridicaMainNav');
+			if (mobileToggle && mainNav) {
+				mobileToggle.addEventListener('click', function() {
+					var isOpen = mainNav.classList.toggle('is-mobile-open');
+					mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+				});
+			}
 
-	<!-- Bottom Copyright and Diamond Open Access Notice -->
-	<div class="pkp_structure_footer">
-		<div class="v-footer-bottom-inner">
-			<div class="v-footer-copy">
-				&copy; {$smarty.now|date_format:"%Y"} <strong>Veridica Publishing Group</strong>. All rights reserved.
-				<span class="v-footer-sep">&bull;</span>
-				<span>Powered by Open Journal Systems 3.5</span>
-			</div>
-			<div class="v-footer-license-note">
-				<i class="fab fa-creative-commons"></i> <i class="fab fa-creative-commons-by"></i>
-				<span>All articles licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. Diamond Open Access: No Author APCs.</span>
-			</div>
-			<a href="#top" class="v-back-to-top" title="Back to top" aria-label="Back to top">
-				<i class="fas fa-arrow-up"></i>
-			</a>
-		</div>
-	</div>
-</footer><!-- .pkp_structure_footer_wrapper -->
+			var dropdowns = document.querySelectorAll('.veridica-nav-dropdown');
+			dropdowns.forEach(function(dd) {
+				var btn = dd.querySelector('.veridica-dropdown-toggle');
+				if (!btn) return;
+				btn.addEventListener('click', function(e) {
+					e.preventDefault();
+					e.stopPropagation();
+					var wasOpen = dd.classList.contains('is-open');
+					dropdowns.forEach(function(other) {
+						other.classList.remove('is-open');
+						var ob = other.querySelector('.veridica-dropdown-toggle');
+						if (ob) ob.setAttribute('aria-expanded', 'false');
+					});
+					if (!wasOpen) {
+						dd.classList.add('is-open');
+						btn.setAttribute('aria-expanded', 'true');
+					}
+				});
+			});
 
-</div><!-- pkp_structure_page -->
+			document.addEventListener('click', function() {
+				dropdowns.forEach(function(dd) {
+					dd.classList.remove('is-open');
+					var btn = dd.querySelector('.veridica-dropdown-toggle');
+					if (btn) btn.setAttribute('aria-expanded', 'false');
+				});
+			});
 
-{load_script context="frontend"}
+			document.addEventListener('keydown', function(e) {
+				if (e.key === 'Escape') {
+					dropdowns.forEach(function(dd) {
+						dd.classList.remove('is-open');
+						var btn = dd.querySelector('.veridica-dropdown-toggle');
+						if (btn) btn.setAttribute('aria-expanded', 'false');
+					});
+				}
+			});
+		});
+	})();
+	{/literal}
+	</script>
 
-{call_hook name="Templates::Common::Footer::PageFooter"}
+	{load_script context="frontend"}
+	{call_hook name="Templates::Common::Footer::PageFooter"}
 </body>
 </html>

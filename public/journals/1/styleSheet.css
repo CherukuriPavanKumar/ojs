@@ -1,35 +1,44 @@
 /* ==========================================================================
-   VERIDICA PUBLICATION — CONCEPT 2: HANDCRAFTED EDITORIAL IVORY THEME
-   Safe CSS-only override.
+   VERIDICA PUBLICATION — UNIFIED NAVY & GOLD EDITORIAL THEME
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css');
 
 /* ==========================================================================
-   DESIGN TOKENS — CONCEPT 2 HANDCRAFTED EDITORIAL
+   DESIGN TOKENS — UNIFIED VERIDICA PALETTE
    ========================================================================== */
 :root {
-    --v-navy:        #18233C;
-    --v-blue:        #233252;
-    --v-accent:      #B8860B;
-    --v-gold:        #C99A46;
-    --v-gold-light:  #E5C37A;
+    --v-navy:        #001F3F;
+    --v-navy-dark:   #001226;
+    --v-blue:        #003366;
+    --v-blue-accent: #00509E;
+    --v-blue-light:  #EBF2FA;
+    --v-accent:      #00509E;
+    --v-gold:        #C9A84C;
+    --v-gold-light:  #E8C97A;
     --v-gold-dark:   #9E7428;
+    --v-gold-border: #D6AB57;
+    --v-gold-bg:     rgba(201, 168, 76, 0.12);
     --v-white:       #FFFFFF;
-    --v-bg:          #FAF6F0; /* Soft Warm Ivory Parchment */
-    --v-surface:     #FCFAF7;
-    --v-border:      #E8DEC8; /* Tactile Warm Border */
+    --v-bg:          #FFFFFF;
+    --v-bg-light:    #F6F8FB;
+    --v-surface:     #FFFFFF;
+    --v-border:      #DDE3ED;
+    --v-border-light:#EAEFF5;
     --v-border-gold: #D6AB57;
-    --v-text:        #2C241D;
-    --v-muted:       #6E6256;
-    --v-radius-sm:   8px;
-    --v-radius:      14px;
-    --v-radius-lg:   20px;
-    --v-shadow-sm:   0 2px 8px rgba(44,36,29,0.04), 0 1px 3px rgba(44,36,29,0.02);
-    --v-shadow:      0 6px 24px rgba(44,36,29,0.07), 0 2px 6px rgba(44,36,29,0.04);
-    --v-shadow-lg:   0 14px 44px rgba(24,35,60,0.12);
-    --v-transition:  all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --v-text:        #18233C;
+    --v-muted:       #53647D;
+    --v-text-muted:  #53647D;
+    --v-radius-sm:   4px;
+    --v-radius:      6px;
+    --v-radius-lg:   10px;
+    --v-card-shadow: 0 2px 8px rgba(0, 31, 63, 0.05);
+    --v-hover-shadow:0 8px 24px rgba(0, 31, 63, 0.12);
+    --v-shadow-sm:   0 2px 8px rgba(0, 31, 63, 0.05);
+    --v-shadow:      0 6px 20px rgba(0, 31, 63, 0.08);
+    --v-shadow-lg:   0 14px 36px rgba(0, 31, 63, 0.12);
+    --v-transition:  all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ==========================================================================
@@ -38,23 +47,25 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     background-color: var(--v-bg);
     color: var(--v-text);
-    line-height: 1.7;
+    line-height: 1.65;
     font-size: 15px;
+    margin: 0;
+    padding: 0;
     -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: 'Cormorant Garamond', 'Lora', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     color: var(--v-navy);
     line-height: 1.28;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.2px;
 }
 
-a { color: var(--v-navy); transition: var(--v-transition); text-decoration: none; }
+a { color: var(--v-blue-accent); transition: var(--v-transition); text-decoration: none; }
 a:hover { color: var(--v-gold-dark); text-decoration: none; }
 
 /* ==========================================================================
@@ -78,177 +89,229 @@ a:hover { color: var(--v-gold-dark); text-decoration: none; }
 .fa-angle-right::before { content: "\f105"; }
 
 /* ==========================================================================
-   1. HEADER & NAVIGATION — LIGHT EDITORIAL THEME
-   COLOR-ONLY OVERRIDES + REDUCED TOP PADDING
+   1. UNIFIED VERIDICA TOP HEADER & NAVIGATION BAR
    ========================================================================== */
-
-/* Main header bar — warm ivory background */
-header.pkp_structure_head,
-.pkp_structure_head {
-    background: #FCFAF7 !important;
-    border-bottom: 2px solid #D6C9A8 !important;
-    box-shadow: 0 2px 12px rgba(44, 36, 29, 0.06) !important;
+.veridica-top-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--v-border-light);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-/* Kill the excessive top padding on the head wrapper (was ~96px for user nav) */
-.pkp_head_wrapper {
-    padding-top: 10px !important;
-}
-
-/* Also reduce padding when site logo is present */
-.has_site_logo .pkp_head_wrapper {
-    padding-top: 8px !important;
-}
-
-/* Move user nav (admin dropdown) closer to top */
-.pkp_navigation_user_wrapper {
-    top: 4px !important;
-}
-
-/* Logo image */
-.pkp_site_name .is_img img {
-    max-height: 44px !important;
-    width: auto !important;
-}
-
-/* Journal text name link */
-.pkp_site_name a.is_text {
-    color: #18233C !important;
-    font-family: 'Cormorant Garamond', 'Lora', Georgia, serif !important;
-    font-size: 1.5rem !important;
-    font-weight: 700 !important;
-    text-decoration: none !important;
-    text-shadow: none !important;
-}
-
-/* The blue secondary nav bar row — make it ivory */
-.pkp_navigation_primary_row {
-    background: #FCFAF7 !important;
-    border-top: 1px solid #E8DEC8 !important;
-    box-shadow: none !important;
-}
-
-/* Primary navigation links */
-.pkp_navigation_primary > li > a,
-.pkp_navigation_user > li > a {
-    color: #2C241D !important;
-    font-weight: 600 !important;
-    font-size: 14px !important;
-    text-decoration: none !important;
-    transition: all 0.2s ease !important;
-    border-radius: 6px !important;
-}
-
-.pkp_navigation_primary > li > a:hover,
-.pkp_navigation_user > li > a:hover {
-    color: #C87D55 !important;
-    background: rgba(200, 125, 85, 0.08) !important;
-}
-
-/* Search link */
-.pkp_navigation_search_wrapper a,
-a.pkp_search,
-.pkp_search_desktop {
-    color: #2C241D !important;
-    font-weight: 600 !important;
-    text-decoration: none !important;
-}
-.pkp_navigation_search_wrapper a:hover,
-a.pkp_search:hover {
-    color: #C87D55 !important;
-}
-
-/* Search input box */
-.pkp_search input[type="text"] {
-    background: #FFFFFF !important;
-    border: 1px solid #E8DEC8 !important;
-    color: #2C241D !important;
-    border-radius: 20px !important;
-    padding: 7px 16px !important;
-    font-size: 13px !important;
-}
-.pkp_search input[type="text"]:focus {
-    border-color: #C87D55 !important;
-    outline: none;
-}
-.pkp_search input[type="text"]::placeholder { color: #9E8A7A !important; }
-
-/* Dropdown submenus */
-.pkp_navigation_primary ul,
-.pkp_navigation_user ul {
-    background: #FCFAF7 !important;
-    border: 1px solid #E8DEC8 !important;
-    border-radius: 10px !important;
-    box-shadow: 0 8px 24px rgba(44,36,29,0.10) !important;
-}
-.pkp_navigation_primary ul a,
-.pkp_navigation_user ul a {
-    color: #2C241D !important;
-}
-.pkp_navigation_primary ul a:hover,
-.pkp_navigation_user ul a:hover {
-    background: rgba(200,125,85,0.08) !important;
-    color: #C87D55 !important;
-}
-
-/* ==========================================================================
-   2. LOGIN PAGE
-   ========================================================================== */
-.pkp_page_login .pkp_structure_main {
+.veridica-header-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 14px 24px;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    min-height: calc(100vh - 160px);
-    padding: 40px 16px;
+    gap: 16px;
 }
-.pkp_page_login #login {
-    background: var(--v-surface);
-    border: 1px solid var(--v-border);
-    border-radius: var(--v-radius-lg);
-    box-shadow: var(--v-shadow-lg);
-    padding: 48px 40px;
-    max-width: 420px;
-    width: 100%;
-}
-.pkp_page_login #login::before {
-    content: '';
-    display: block;
-    width: 56px;
-    height: 4px;
-    background: linear-gradient(90deg, var(--v-navy), var(--v-gold));
-    border-radius: 2px;
-    margin-bottom: 28px;
-}
-.pkp_page_login h1 {
-    font-size: 1.5rem;
-    margin-bottom: 24px;
+
+.veridica-logo-link {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 7px;
+    text-decoration: none;
     color: var(--v-navy);
 }
-.pkp_page_login .pkp_form input[type="text"],
-.pkp_page_login .pkp_form input[type="password"],
-.pkp_page_login .pkp_form input[type="email"] {
-    width: 100% !important;
-    border: 1.5px solid var(--v-border) !important;
-    border-radius: var(--v-radius) !important;
-    padding: 11px 14px !important;
-    font-size: 14px !important;
-    transition: var(--v-transition) !important;
-    color: var(--v-text) !important;
+
+.veridica-logo-main {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    color: var(--v-navy);
 }
-.pkp_page_login .pkp_form input:focus {
-    border-color: var(--v-accent) !important;
-    box-shadow: 0 0 0 3px rgba(0,80,158,0.12) !important;
-    outline: none !important;
+
+.veridica-logo-sub {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--v-blue);
+    letter-spacing: 0.5px;
+}
+
+.veridica-logo-badge {
+    background: var(--v-gold-bg);
+    color: var(--v-gold-dark);
+    border: 1px solid var(--v-gold-border);
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.6px;
+    margin-left: 4px;
+}
+
+.veridica-header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.veridica-inst-access {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--v-text-muted);
+}
+
+.veridica-inst-dot {
+    width: 7px;
+    height: 7px;
+    background: #10B981;
+    border-radius: 50%;
+}
+
+.veridica-inst-divider { color: #CBD5E1; }
+
+.veridica-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.veridica-header-user-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--v-navy);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.veridica-header-user-btn:hover {
+    background: var(--v-blue-light);
+    color: var(--v-blue-accent);
+}
+
+.veridica-header-btn-secondary {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--v-navy);
+    text-decoration: none;
+    border: 1.5px solid var(--v-gold);
+    background: transparent;
+    padding: 5px 15px;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+}
+
+.veridica-header-btn-secondary:hover {
+    background: var(--v-gold);
+    color: var(--v-navy-dark);
+}
+
+.veridica-mobile-nav-toggle {
+    display: none;
+    background: #F6F8FB;
+    border: 1px solid var(--v-border);
+    border-radius: 4px;
+    padding: 6px 8px;
+    color: var(--v-navy);
+    cursor: pointer;
+}
+
+/* VERIDICA NAV MENU BAR */
+.veridica-main-nav {
+    background: #FFFFFF;
+    border-top: 1px solid var(--v-border-light);
+    border-bottom: 2px solid var(--v-navy);
+}
+
+.veridica-nav-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.veridica-nav-items {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.veridica-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--v-text);
+    text-decoration: none;
+    padding: 12px 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.veridica-nav-link:hover,
+.veridica-nav-link.is-active {
+    color: var(--v-gold-dark);
+}
+
+.veridica-nav-link.is-active {
+    border-bottom-color: var(--v-gold);
+}
+
+.veridica-nav-dropdown {
+    position: relative;
+}
+
+.veridica-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--v-border);
+    border-radius: 6px;
+    box-shadow: 0 10px 28px rgba(0,31,63,0.14);
+    min-width: 280px;
+    padding: 8px 0;
+    z-index: 1000;
+}
+
+.veridica-nav-dropdown:hover .veridica-dropdown-menu,
+.veridica-nav-dropdown.is-open .veridica-dropdown-menu {
+    display: block;
+}
+
+.veridica-dropdown-menu a {
+    display: block;
+    padding: 9px 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--v-text);
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.veridica-dropdown-menu a:hover {
+    background: var(--v-bg-light);
+    color: var(--v-navy);
 }
 
 /* ==========================================================================
-   3. MAIN CONTENT AREA
+   2. MAIN CONTENT AREA
    ========================================================================== */
 .pkp_structure_main {
     background: transparent;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 32px 24px;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
 }
 .pkp_structure_content { background: transparent; }
 
@@ -547,49 +610,178 @@ a.galley_link.html {
 }
 
 /* ==========================================================================
-   12. VERIDICA BRANDING BADGE (PKP Footer Override)
+   13. UNIFIED VERIDICA MULTI-COLUMN FOOTER & RESPONSIVE HEADER
    ========================================================================== */
-.pkp_brand_footer {
-    display: none !important; /* Hide "Powered by PKP" to keep clean Veridica branding */
+.pkp_brand_footer { display: none !important; }
+
+.veridica-site-footer {
+    background: #FFFFFF !important;
+    border-top: 1px solid var(--v-border) !important;
+    padding: 48px 24px 28px !important;
+    margin-top: 0 !important;
+    position: relative;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-/* ==========================================================================
-   13. FOOTER
-   ========================================================================== */
-.pkp_structure_footer_wrapper {
-    background: linear-gradient(180deg, #121A2D 0%, #18233C 100%) !important;
-    border-top: 3px solid var(--v-gold) !important;
-    padding: 40px 0 24px !important;
-    margin-top: 48px;
+.veridica-footer-top {
+    max-width: 1240px;
+    margin: 0 auto 36px;
+    display: grid;
+    grid-template-columns: 1.5fr 1.5fr 1.6fr;
+    gap: 48px;
 }
-.pkp_structure_footer_wrapper,
-.pkp_structure_footer_wrapper p,
-.pkp_structure_footer_wrapper li {
-    color: #8DA8C8 !important;
-    font-size: 13.5px !important;
-    line-height: 1.7;
+
+.veridica-footer-heading {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: var(--v-navy) !important;
+    margin: 0 0 16px 0 !important;
 }
-.pkp_structure_footer_wrapper a {
-    color: #A8C4E0 !important;
+
+.veridica-footer-links {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.veridica-footer-links a {
+    font-size: 13.5px;
+    color: var(--v-text-muted);
     text-decoration: none;
-    transition: var(--v-transition);
-}
-.pkp_structure_footer_wrapper a:hover { color: var(--v-gold-light) !important; }
-
-.pkp_structure_footer_wrapper .pkp_block .title {
-    color: var(--v-gold-light) !important;
-    border-bottom-color: rgba(201,168,76,0.3) !important;
-    font-size: 0.8rem !important;
+    transition: color 0.15s ease;
 }
 
-/* Footer copyright line */
-.pkp_structure_footer {
-    border-top: 1px solid rgba(255,255,255,0.08) !important;
-    margin-top: 24px !important;
-    padding-top: 16px !important;
-    text-align: center !important;
-    font-size: 12px !important;
-    color: #506070 !important;
+.veridica-footer-links a:hover {
+    color: var(--v-gold-dark);
+    text-decoration: underline;
+}
+
+.veridica-footer-blurb {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--v-text-muted);
+    margin: 0 0 14px 0;
+}
+
+.veridica-footer-issn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.veridica-footer-issn {
+    background: var(--v-bg-light);
+    border: 1px solid var(--v-border);
+    border-radius: 4px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--v-navy);
+}
+
+.veridica-social-row {
+    display: flex;
+    gap: 10px;
+}
+
+.veridica-social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--v-bg-light);
+    border: 1px solid var(--v-border);
+    color: var(--v-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.veridica-social-btn:hover {
+    background: var(--v-gold);
+    border-color: var(--v-gold);
+    color: var(--v-navy-dark);
+}
+
+.veridica-footer-bottom {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-top: 22px;
+    border-top: 1px solid var(--v-border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 12.5px;
+    color: var(--v-text-muted);
+}
+
+.veridica-footer-bottom-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.veridica-footer-bottom-links a {
+    color: var(--v-text-muted);
+    text-decoration: none;
+}
+
+.veridica-footer-bottom-links a:hover {
+    color: var(--v-gold-dark);
+    text-decoration: underline;
+}
+
+.veridica-back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--v-navy);
+    color: var(--v-gold-light);
+    border: 1px solid rgba(201, 168, 76, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 31, 63, 0.28);
+    transition: all 0.2s ease;
+    z-index: 100;
+}
+
+.veridica-back-to-top:hover {
+    background: var(--v-gold);
+    color: var(--v-navy-dark);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+    .veridica-inst-access { display: none; }
+    .veridica-footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 768px) {
+    .veridica-header-container { padding: 12px 16px; }
+    .veridica-logo-main { font-size: 20px; }
+    .veridica-logo-sub { font-size: 16px; }
+    .veridica-logo-badge { display: none; }
+    .veridica-mobile-nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+    .veridica-main-nav { display: none; }
+    .veridica-main-nav.is-mobile-open { display: block; }
+    .veridica-nav-items { flex-direction: column; align-items: stretch; gap: 0; padding: 8px 0; }
+    .veridica-nav-link { padding: 10px 0; width: 100%; justify-content: space-between; }
+    .veridica-dropdown-menu { position: static; box-shadow: none; border: none; background: var(--v-bg-light); border-radius: 4px; margin-bottom: 6px; }
+    .veridica-footer-top { grid-template-columns: 1fr; gap: 28px; }
 }
 
 /* ==========================================================================
@@ -625,7 +817,7 @@ a.galley_link.html {
 
 .veridica-hero {
     position: relative;
-    background: #FCFAF7;
+    background: #F6F8FB;
     border: 1px solid #E8DEC8;
     border-radius: 20px;
     padding: 70px 32px;
@@ -645,7 +837,7 @@ a.galley_link.html {
 .veridica-hero-badge {
     display: inline-block;
     background: rgba(200, 125, 85, 0.1);
-    color: #C87D55;
+    color: #9E7428;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -656,7 +848,7 @@ a.galley_link.html {
 }
 
 .veridica-hero-title {
-    font-family: 'Cormorant Garamond', 'Lora', Georgia, serif;
+    font-family: 'Lora', 'Lora', Georgia, serif;
     font-size: 3.2rem;
     font-weight: 700;
     color: #18233C;
@@ -924,7 +1116,7 @@ a.galley_link.html {
 }
 .v-footer-brand-header h3 {
     margin: 0;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Lora', serif;
     font-size: 26px;
     font-weight: 700;
     color: #FFF;
@@ -1131,7 +1323,7 @@ a.galley_link.html {
     gap: 6px;
 }
 .v-article-title {
-    font-family: 'Cormorant Garamond', 'Lora', serif;
+    font-family: 'Lora', 'Lora', serif;
     font-size: 34px;
     font-weight: 700;
     line-height: 1.25;
@@ -1173,7 +1365,7 @@ a.galley_link.html {
 .v-orcid-link { color: #A6CE39; font-size: 15px; }
 .v-orcid-link:hover { color: #82A528; }
 .v-author-affiliations-list {
-    background: #FCFAF7;
+    background: #F6F8FB;
     border: 1px solid var(--v-border);
     border-radius: 8px;
     padding: 12px 18px;
@@ -1199,7 +1391,7 @@ a.galley_link.html {
 
 /* Meta Toolbar */
 .v-article-meta-toolbar {
-    background: #FCFAF7;
+    background: #F6F8FB;
     border: 1px solid var(--v-border);
     border-radius: 10px;
     padding: 12px 20px;
@@ -1318,7 +1510,7 @@ a.galley_link.html {
     align-self: start;
 }
 .v-sidebar-card {
-    background: #FCFAF7;
+    background: #F6F8FB;
     border: 1px solid var(--v-border);
     border-radius: 12px;
     padding: 22px;
@@ -1390,7 +1582,7 @@ a.galley_link.html {
     text-align: center;
 }
 .v-metric-num {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Lora', serif;
     font-size: 24px;
     font-weight: 700;
     color: var(--v-navy);
@@ -1537,43 +1729,43 @@ a.galley_link.html {
     padding: 24px 24px 60px;
 }
 
-/* Inner Hero */
+/* Inner Hero — unified with Homepage Navy & Gold gradient */
 .v-inner-hero {
-    background: linear-gradient(135deg, #18233C 0%, #223254 100%);
-    border-radius: 16px;
-    padding: 44px 36px;
+    background: radial-gradient(circle at 82% 28%, rgba(201, 168, 76, 0.22) 0%, transparent 55%), linear-gradient(135deg, #001428 0%, #002244 45%, #003366 80%, #0B4F8A 100%);
+    border-radius: 8px;
+    padding: 40px 36px;
     color: #FFF;
-    margin-bottom: 36px;
+    margin-bottom: 32px;
     box-shadow: var(--v-shadow);
-    border: 1px solid rgba(201,154,70,0.2);
+    border: 1px solid rgba(201, 168, 76, 0.3);
 }
 .v-hero-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(201,154,70,0.2);
+    background: rgba(201, 168, 76, 0.16);
     color: var(--v-gold-light);
-    border: 1px solid rgba(201,154,70,0.4);
-    border-radius: 20px;
-    padding: 4px 14px;
+    border: 1px solid rgba(201, 168, 76, 0.4);
+    border-radius: 4px;
+    padding: 4px 12px;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 .v-hero-title {
-    font-family: 'Cormorant Garamond', 'Lora', serif;
-    font-size: 38px;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 36px;
     font-weight: 700;
     color: #FFF;
     line-height: 1.2;
-    margin-bottom: 14px;
+    margin: 0 0 12px 0;
 }
 .v-hero-subtitle {
-    font-size: 16px;
-    color: #CBD5E1;
-    max-width: 860px;
+    font-size: 15.5px;
+    color: #E2E8F0;
+    max-width: 820px;
     line-height: 1.65;
     margin: 0;
 }
@@ -1586,16 +1778,16 @@ a.galley_link.html {
     margin-bottom: 36px;
 }
 .v-stat-card {
-    background: #FCFAF7;
+    background: #FFFFFF;
     border: 1px solid var(--v-border);
-    border-radius: 12px;
+    border-radius: 6px;
     padding: 18px 12px;
     text-align: center;
-    box-shadow: var(--v-shadow-sm);
+    box-shadow: var(--v-card-shadow);
 }
 .v-stat-val {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 30px;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 28px;
     font-weight: 700;
     color: var(--v-navy);
     display: block;
@@ -1664,7 +1856,7 @@ a.galley_link.html {
     margin-top: 16px;
 }
 .v-pillar-item {
-    background: #FCFAF7;
+    background: #F6F8FB;
     border: 1px solid var(--v-border);
     border-radius: 10px;
     padding: 18px;
@@ -1697,7 +1889,7 @@ a.galley_link.html {
 .v-highlight-box {
     display: flex;
     gap: 16px;
-    background: #FCFAF7;
+    background: #F6F8FB;
     border: 1px solid var(--v-border);
     border-left: 4px solid var(--v-gold);
     border-radius: 8px;
@@ -1726,7 +1918,7 @@ a.galley_link.html {
 
 /* Sidebar Info Card */
 .v-side-info-card {
-    background: #FCFAF7;
+    background: #F6F8FB;
     border: 1px solid var(--v-border);
     border-radius: 12px;
     padding: 22px;
@@ -1830,7 +2022,7 @@ a.galley_link.html {
     margin-bottom: 6px;
 }
 .v-eic-name-row h2 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Lora', serif;
     font-size: 28px;
     font-weight: 700;
     color: var(--v-navy);
@@ -1956,7 +2148,7 @@ a.galley_link.html {
     gap: 20px;
 }
 .v-office-col {
-    background: #FCFAF7;
+    background: #F6F8FB;
     border: 1px solid var(--v-border);
     border-radius: 10px;
     padding: 16px;
@@ -2010,7 +2202,7 @@ a.galley_link.html {
     padding-bottom: 10px;
 }
 .v-sec-num {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Lora', serif;
     font-size: 22px;
     font-weight: 700;
     color: var(--v-accent);
@@ -2171,7 +2363,7 @@ a.galley_link.html {
     border-radius: 8px;
     font-size: 14px;
     font-family: inherit;
-    background: #FCFAF7;
+    background: #F6F8FB;
     transition: var(--v-transition);
 }
 .v-input:focus, .v-textarea:focus {
@@ -2195,7 +2387,7 @@ a.galley_link.html {
 
 /* FAQ */
 .v-faq-section {
-    background: #FCFAF7;
+    background: #F6F8FB;
     border: 1px solid var(--v-border);
     border-radius: 14px;
     padding: 32px;
@@ -2275,7 +2467,7 @@ a.galley_link.html {
 }
 
 .v-lifecycle-section {
-    background: #FCFAF7;
+    background: #F6F8FB;
     border: 1px solid var(--v-border);
     border-radius: 14px;
     padding: 28px;
@@ -2306,7 +2498,7 @@ a.galley_link.html {
     box-shadow: var(--v-shadow-sm);
 }
 .v-step-num {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Lora', serif;
     font-size: 28px;
     font-weight: 700;
     color: var(--v-gold);
@@ -2328,7 +2520,7 @@ a.galley_link.html {
     gap: 16px;
 }
 .v-type-box {
-    background: #FCFAF7;
+    background: #F6F8FB;
     border: 1px solid var(--v-border);
     border-radius: 8px;
     padding: 16px;
@@ -2412,35 +2604,11 @@ a.galley_link.html {
 }
 
 /* ==========================================================================
-   FULL-WIDTH FLUID BREAKOUT OVERRIDES (PREVENTS OJS BOXED CONSTRAINT)
+   FULL-WIDTH FLUID BREAKOUT OVERRIDES & CORE OJS INNER PAGE CONTAINERS
    ========================================================================== */
-body.pkp_page_index .pkp_structure_page,
-body.pkp_page_index .pkp_structure_content,
-body.pkp_page_index .pkp_structure_main,
-body.pkp_page_superadmin .pkp_structure_page,
-body.pkp_page_superadmin .pkp_structure_content,
-body.pkp_page_superadmin .pkp_structure_main,
-body.pkp_page_about .pkp_structure_page,
-body.pkp_page_about .pkp_structure_content,
-body.pkp_page_about .pkp_structure_main,
-body.pkp_page_editorialTeam .pkp_structure_page,
-body.pkp_page_editorialTeam .pkp_structure_content,
-body.pkp_page_editorialTeam .pkp_structure_main,
-body.pkp_page_privacy .pkp_structure_page,
-body.pkp_page_privacy .pkp_structure_content,
-body.pkp_page_privacy .pkp_structure_main,
-body.pkp_page_contact .pkp_structure_page,
-body.pkp_page_contact .pkp_structure_content,
-body.pkp_page_contact .pkp_structure_main,
-body.pkp_page_submissions .pkp_structure_page,
-body.pkp_page_submissions .pkp_structure_content,
-body.pkp_page_submissions .pkp_structure_main,
-body.pkp_page_article .pkp_structure_page,
-body.pkp_page_article .pkp_structure_content,
-body.pkp_page_article .pkp_structure_main,
-body.pkp_page_issue .pkp_structure_page,
-body.pkp_page_issue .pkp_structure_content,
-body.pkp_page_issue .pkp_structure_main {
+body:has(.veridica-top-header) .pkp_structure_page,
+body:has(.veridica-top-header) .pkp_structure_content,
+body:has(.veridica-top-header) .pkp_structure_main {
     max-width: 100% !important;
     width: 100% !important;
     margin: 0 !important;
@@ -2451,37 +2619,122 @@ body.pkp_page_issue .pkp_structure_main {
     background: transparent !important;
 }
 
-body.pkp_page_index .pkp_structure_main::before,
-body.pkp_page_index .pkp_structure_main::after,
-body.pkp_page_superadmin .pkp_structure_main::before,
-body.pkp_page_superadmin .pkp_structure_main::after,
-body.pkp_page_about .pkp_structure_main::before,
-body.pkp_page_about .pkp_structure_main::after,
-body.pkp_page_editorialTeam .pkp_structure_main::before,
-body.pkp_page_editorialTeam .pkp_structure_main::after,
-body.pkp_page_privacy .pkp_structure_main::before,
-body.pkp_page_privacy .pkp_structure_main::after,
-body.pkp_page_contact .pkp_structure_main::before,
-body.pkp_page_contact .pkp_structure_main::after,
-body.pkp_page_submissions .pkp_structure_main::before,
-body.pkp_page_submissions .pkp_structure_main::after,
-body.pkp_page_article .pkp_structure_main::before,
-body.pkp_page_article .pkp_structure_main::after,
-body.pkp_page_issue .pkp_structure_main::before,
-body.pkp_page_issue .pkp_structure_main::after {
+body:has(.veridica-top-header) .pkp_structure_main::before,
+body:has(.veridica-top-header) .pkp_structure_main::after {
     display: none !important;
     content: none !important;
 }
 
-/* ==========================================================================
-   ISSUE & ARCHIVE GENEROUS LATERAL SPACING & CARD STYLING (SCOPUS / SAGE)
-   ========================================================================== */
+/* Consistent 1240px centered layout for ALL OJS inner pages */
+.veridica-inner-page,
+.veridica-article-container,
 .page_issue,
-.page_issue_archive {
-    max-width: 1360px !important;
+.page_issue_archive,
+.page_search,
+.page_register,
+.page_lost_password,
+.page_information,
+.page_announcements,
+.page_announcement,
+.page_editorial_history,
+.page_message {
+    max-width: 1240px !important;
     margin: 0 auto !important;
-    padding: 32px 48px 72px !important;
+    padding: 32px 24px 72px !important;
     box-sizing: border-box !important;
+    background: transparent !important;
+}
+
+.page_search > h1,
+.page_register > h1,
+.page_lost_password > h1,
+.page_information > h1,
+.page_editorial_history > h1 {
+    font-family: 'Lora', Georgia, serif !important;
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    color: var(--v-navy) !important;
+    margin: 0 0 20px 0 !important;
+    padding-bottom: 12px !important;
+    border-bottom: 2px solid var(--v-border) !important;
+}
+
+.page_search .cmp_form,
+.page_register .cmp_form,
+.page_lost_password .cmp_form {
+    background: #FFFFFF;
+    border: 1px solid var(--v-border);
+    border-radius: 8px;
+    padding: 28px 32px;
+    box-shadow: var(--v-card-shadow);
+    margin-bottom: 32px;
+}
+
+.page_register .cmp_form {
+    max-width: 780px;
+}
+
+.page_search input[type="text"],
+.page_search select,
+.page_register input[type="text"],
+.page_register input[type="email"],
+.page_register input[type="password"],
+.page_register select,
+.page_lost_password input[type="text"],
+.page_lost_password input[type="email"] {
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 6px !important;
+    padding: 10px 14px !important;
+    font-size: 14.5px !important;
+    color: var(--v-text) !important;
+    background: #FFFFFF !important;
+}
+
+.page_search input:focus,
+.page_register input:focus,
+.page_lost_password input:focus {
+    border-color: var(--v-blue-accent) !important;
+    box-shadow: 0 0 0 3px rgba(0, 80, 158, 0.12) !important;
+    outline: none !important;
+}
+
+.page_search button.submit,
+.page_register button.submit,
+.page_lost_password button.submit {
+    background: var(--v-navy) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--v-gold) !important;
+    border-radius: 6px !important;
+    padding: 10px 24px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    line-height: 1.4 !important;
+    height: auto !important;
+}
+
+.page_search .submit button::before,
+.page_search .submit button::after {
+    display: none !important;
+    content: none !important;
+}
+
+.page_search button.submit:hover,
+.page_register button.submit:hover,
+.page_lost_password button.submit:hover {
+    background: var(--v-navy-dark) !important;
+    color: var(--v-gold-light) !important;
+}
+
+.page_search ul.search_results {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 /* Breadcrumbs */
@@ -2520,7 +2773,7 @@ body.pkp_page_issue .pkp_structure_main::after {
 /* Headings */
 .page_issue > h1,
 .page_issue_archive > h1 {
-    font-family: 'Cormorant Garamond', 'Lora', serif !important;
+    font-family: 'Lora', 'Lora', serif !important;
     font-size: 36px !important;
     font-weight: 700 !important;
     color: var(--v-navy) !important;
@@ -2547,7 +2800,7 @@ body.pkp_page_issue .pkp_structure_main::after {
 
 /* Issue TOC Header */
 .obj_issue_toc .heading {
-    background: #FCFAF7 !important;
+    background: #F6F8FB !important;
     border: 1px solid var(--v-border) !important;
     border-radius: 14px !important;
     padding: 28px 32px !important;
@@ -2634,7 +2887,7 @@ body.pkp_page_issue .pkp_structure_main::after {
 }
 .obj_article_summary .title {
     margin: 0 !important;
-    font-family: 'Cormorant Garamond', 'Lora', serif !important;
+    font-family: 'Lora', 'Lora', serif !important;
     font-size: 22px !important;
     font-weight: 700 !important;
     line-height: 1.35 !important;
@@ -2792,7 +3045,7 @@ body.pkp_page_issue .pkp_structure_main::after {
 }
 .obj_issue_summary h2 {
     margin: 0 0 12px 0 !important;
-    font-family: 'Cormorant Garamond', 'Lora', serif !important;
+    font-family: 'Lora', 'Lora', serif !important;
     font-size: 24px !important;
     font-weight: 700 !important;
     line-height: 1.3 !important;
@@ -3052,7 +3305,7 @@ body.pkp_page_issue .pkp_structure_main::after {
     flex-direction: column;
 }
 .v-issue-title-heading {
-    font-family: 'Cormorant Garamond', 'Lora', serif !important;
+    font-family: 'Lora', 'Lora', serif !important;
     font-size: 22px !important;
     font-weight: 700 !important;
     color: var(--v-navy) !important;
@@ -3195,7 +3448,7 @@ body.pkp_page_issue .pkp_structure_main::after {
     border-bottom: 2px solid var(--v-gold) !important;
 }
 .vsc-articles-main-title {
-    font-family: 'Cormorant Garamond', 'Lora', serif !important;
+    font-family: 'Lora', 'Lora', serif !important;
     font-size: 26px !important;
     font-weight: 700 !important;
     color: var(--v-navy) !important;
@@ -3300,7 +3553,7 @@ body.pkp_page_issue .pkp_structure_main::after {
 }
 .v-art-title {
     margin: 2px 0 0 0 !important;
-    font-family: 'Cormorant Garamond', 'Lora', serif !important;
+    font-family: 'Lora', 'Lora', serif !important;
     font-size: 23px !important;
     font-weight: 700 !important;
     line-height: 1.35 !important;

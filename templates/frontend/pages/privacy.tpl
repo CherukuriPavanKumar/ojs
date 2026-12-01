@@ -17,7 +17,7 @@
 	</div>
 
 	<!-- Core Privacy Highlights Banner -->
-	<div class="v-privacy-banner">
+	<div class="v-privacy-banner" id="data-protection">
 		<div class="v-pv-point">
 			<i class="fas fa-check-circle"></i>
 			<span><strong>Zero Commercial Sale:</strong> We never sell, rent, or trade researcher data to commercial advertisers.</span>

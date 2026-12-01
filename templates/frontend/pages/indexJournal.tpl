@@ -1,1254 +1,1294 @@
 {**
  * templates/frontend/pages/indexJournal.tpl
  *
- * Veridica Academic Publishing Portal Homepage
- * Inspired by Scopus & SAGE Journals (High-Density Academic Discovery Console)
+ * Veridica Journals Complete Modern Academic Homepage
+ * Uses the unified global header.tpl & footer.tpl shell and wires every
+ * interactive element, search, discipline hub, and resource card to real OJS routes.
  *}
 {include file="frontend/components/header.tpl" pageTitleTranslated=$currentJournal->getLocalizedName()}
-
-<!-- Import Academic Serif & Clean Sans-Serif Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
 <div class="veridica-portal-root">
 
     <!-- ================================================================= -->
-    <!-- 1. SCOPUS-STYLE RESEARCH DISCOVERY HERO & MULTI-MODE SEARCH CONSOLE -->
+    <!-- 1. VERIDICA NAVY & GOLD DISCOVERY HERO SECTION                    -->
     <!-- ================================================================= -->
-    <section class="vsc-hero-discovery" role="region" aria-label="Research Discovery & Search Console">
-        <div class="vsc-hero-container">
-            <!-- Institutional Prestige Ribbon -->
-            <div class="vsc-prestige-badge">
-                <span class="vsc-badge-dot"></span>
-                <span>PEER-REVIEWED &bull; DIAMOND OPEN ACCESS &bull; SCHOLARLY PUBLICATION</span>
-                {if $currentJournal->getData('onlineIssn') || $currentJournal->getData('printIssn')}
-                    <span class="vsc-badge-issn">ISSN: {$currentJournal->getData('onlineIssn')|default:$currentJournal->getData('printIssn')|escape}</span>
-                {else}
-                    <span class="vsc-badge-issn">CC-BY 4.0</span>
-                {/if}
-            </div>
+    <section class="veridica-hero-discovery" role="region" aria-label="Discover world-class research">
+        <div class="veridica-hero-inner">
+            <div class="veridica-hero-left">
+                <h1 class="veridica-hero-headline">Discover world-class research</h1>
 
-            <h1 class="vsc-hero-title">
-                Advancing Scholarly Discovery &amp; Global Science
-            </h1>
-            <p class="vsc-hero-tagline" style="text-align: center !important; margin-left: auto !important; margin-right: auto !important; margin-top: 0 !important; margin-bottom: 36px !important; display: block !important; max-width: 760px !important;">
-                Search open-access peer-reviewed literature, author metrics, and data citations across the Veridica Academic Network.
-            </p>
-
-            <!-- SCOPUS MULTI-TAB SEARCH HUB -->
-            <div class="vsc-search-hub">
-                <!-- Mode Switch Tabs -->
-                <div class="vsc-search-tabs" role="tablist">
-                    <button type="button" class="vsc-search-tab active" data-mode="documents" role="tab" aria-selected="true" id="tab-search-docs">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                        Documents Search
-                    </button>
-                    <button type="button" class="vsc-search-tab" data-mode="authors" role="tab" aria-selected="false" id="tab-search-authors">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                        Authors &amp; ORCID
-                    </button>
-                    <button type="button" class="vsc-search-tab" data-mode="topics" role="tab" aria-selected="false" id="tab-search-topics">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-                        Research Topics
-                    </button>
-                </div>
-
-                <!-- Live Search Form linking to OJS Search Controller -->
-                <form class="vsc-search-form" id="vsc-search-form" method="get" action="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search" op="search"}">
-                    <div class="vsc-search-input-wrap">
-                        <div class="vsc-search-field-select-wrap">
-                            <select id="vsc-field-select" name="searchField" class="vsc-field-select" aria-label="Search Field Scope">
-                                <option value="all">Title, Abstract, Keywords</option>
-                                <option value="title">Article Title</option>
-                                <option value="authors">Author / Researcher</option>
-                                <option value="abstract">Abstract</option>
-                                <option value="doi">DOI / ISSN</option>
-                            </select>
-                        </div>
-                        <div class="vsc-search-input-inner">
-                            <svg class="vsc-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                            <input type="text" id="vsc-query-input" name="query" class="vsc-search-input" placeholder="Enter keywords, author name, DOI, or research topic..." required autocomplete="off">
-                        </div>
-                        <button type="submit" class="vsc-search-btn" id="vsc-search-btn">
-                            <span>Search</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                <!-- Live Search Box linking to OJS Search -->
+                <form class="veridica-search-box-form" method="get" action="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search" op="search"}">
+                    <div class="veridica-search-box-wrap">
+                        <input type="text" name="query" class="veridica-search-input" placeholder="Enter search terms, DOI, or author name..." aria-label="Search query" required autocomplete="off">
+                        <button type="submit" class="veridica-search-submit" aria-label="Submit search">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#001F3F" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                         </button>
                     </div>
-
-                    <!-- Search Sub-bar: Search Tips, Advanced Search, and Quick Query Tags -->
-                    <div class="vsc-search-subbar">
-                        <div class="vsc-quick-tags">
-                            <span class="vsc-quick-label">Trending Topics:</span>
-                            <button type="button" class="vsc-tag-pill" data-query="Autonomous Agents">Autonomous Agents</button>
-                            <button type="button" class="vsc-tag-pill" data-query="Quantum Computing">Quantum Computing</button>
-                            <button type="button" class="vsc-tag-pill" data-query="Genomic Profiling">Genomic Profiling</button>
-                            <button type="button" class="vsc-tag-pill" data-query="Post-Quantum Cryptography">Post-Quantum Cryptography</button>
-                            <button type="button" class="vsc-tag-pill" data-query="Open Access">Open Access</button>
-                        </div>
-                        <div class="vsc-search-links">
-                            <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search"}" class="vsc-adv-link">
-                                Advanced Search
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </a>
-                        </div>
+                    <div class="veridica-search-sublinks">
+                        <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search"}" class="veridica-adv-search-link">Advanced search &rarr;</a>
                     </div>
                 </form>
             </div>
+
+            <!-- Veridica 3D Layered Isometric Documents Graphic -->
+            <div class="veridica-hero-right" aria-hidden="true">
+                <div class="veridica-iso-graphic">
+                    <svg viewBox="0 0 340 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="veridica-iso-svg">
+                        <defs>
+                            <radialGradient id="vBackdropGlow" cx="65%" cy="40%" r="55%">
+                                <stop offset="0%" stop-color="#E8C97A" stop-opacity="0.85"/>
+                                <stop offset="50%" stop-color="#C9A84C" stop-opacity="0.4"/>
+                                <stop offset="100%" stop-color="#001F3F" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="docGreen" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#52B788"/>
+                                <stop offset="100%" stop-color="#1B4D3E"/>
+                            </linearGradient>
+                            <linearGradient id="docGold" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#F5DF9E"/>
+                                <stop offset="40%" stop-color="#E5C37A"/>
+                                <stop offset="100%" stop-color="#C99A46"/>
+                            </linearGradient>
+                            <linearGradient id="docRoyal" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#38BDF8"/>
+                                <stop offset="100%" stop-color="#0284C7"/>
+                            </linearGradient>
+                            <linearGradient id="docNavy" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#00509E"/>
+                                <stop offset="60%" stop-color="#003366"/>
+                                <stop offset="100%" stop-color="#001F3F"/>
+                            </linearGradient>
+                            <filter id="vDocShadow" x="-15%" y="-15%" width="140%" height="140%">
+                                <feDropShadow dx="-6" dy="10" stdDeviation="8" flood-color="#001226" flood-opacity="0.45"/>
+                            </filter>
+                        </defs>
+
+                        <path d="M140 30 C220 -10, 310 20, 330 90 C350 160, 300 240, 220 250 C140 260, 110 210, 90 160 C70 110, 90 60, 140 30 Z" fill="url(#vBackdropGlow)" />
+
+                        <g filter="url(#vDocShadow)">
+                            <path d="M 190 40 L 290 60 L 260 170 L 160 150 Z" fill="url(#docGreen)"/>
+                            <path d="M 190 40 L 195 48 L 165 158 L 160 150 Z" fill="#133527" opacity="0.6"/>
+                            <rect x="200" y="70" width="60" height="6" rx="3" fill="#FFFFFF" opacity="0.8"/>
+                            <rect x="200" y="85" width="45" height="4" rx="2" fill="#FFFFFF" opacity="0.6"/>
+                        </g>
+
+                        <g filter="url(#vDocShadow)">
+                            <path d="M 165 65 L 265 85 L 235 195 L 135 175 Z" fill="url(#docGold)"/>
+                            <path d="M 165 65 L 170 73 L 140 183 L 135 175 Z" fill="#8C651E" opacity="0.6"/>
+                            <rect x="175" y="95" width="60" height="6" rx="3" fill="#FFFFFF" opacity="0.9"/>
+                            <rect x="175" y="110" width="45" height="4" rx="2" fill="#FFFFFF" opacity="0.7"/>
+                        </g>
+
+                        <g filter="url(#vDocShadow)">
+                            <path d="M 140 90 L 240 110 L 210 220 L 110 200 Z" fill="url(#docRoyal)"/>
+                            <path d="M 140 90 L 145 98 L 115 208 L 110 200 Z" fill="#0369A1" opacity="0.6"/>
+                            <rect x="150" y="120" width="60" height="6" rx="3" fill="#FFFFFF" opacity="0.8"/>
+                            <rect x="150" y="135" width="40" height="4" rx="2" fill="#FFFFFF" opacity="0.6"/>
+                        </g>
+
+                        <g filter="url(#vDocShadow)">
+                            <path d="M 115 115 L 215 135 L 185 245 L 85 225 Z" fill="url(#docNavy)"/>
+                            <path d="M 115 115 L 120 123 L 90 233 L 85 225 Z" fill="#001428" opacity="0.7"/>
+                            <rect x="125" y="145" width="60" height="6" rx="3" fill="#E8C97A" opacity="0.95"/>
+                            <rect x="125" y="160" width="45" height="4" rx="2" fill="#FFFFFF" opacity="0.7"/>
+                            <rect x="125" y="172" width="35" height="4" rx="2" fill="#FFFFFF" opacity="0.7"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- ================================================================= -->
-    <!-- 2. JOURNAL QUICK-FACTS RIBBON (Real Data Only)                    -->
-    <!-- ================================================================= -->
-    <section class="vsc-metrics-ribbon" role="region" aria-label="Journal Facts">
-        <div class="vsc-ribbon-grid">
-            {if $issue}
-            <div class="vsc-ribbon-stat">
-                <div class="vsc-ribbon-val">{$issueSeries|escape}</div>
-                <div class="vsc-ribbon-label">Current Issue</div>
-                <div class="vsc-ribbon-sub">Now publishing</div>
-            </div>
-            <div class="vsc-ribbon-divider"></div>
-            {/if}
-            <div class="vsc-ribbon-stat">
-                <div class="vsc-ribbon-val vsc-gold">100%</div>
-                <div class="vsc-ribbon-label">Diamond Open Access</div>
-                <div class="vsc-ribbon-sub">Zero APCs &bull; Free Access</div>
-            </div>
-            <div class="vsc-ribbon-divider"></div>
-            <div class="vsc-ribbon-stat">
-                <div class="vsc-ribbon-val">CC-BY 4.0</div>
-                <div class="vsc-ribbon-label">Author Copyright</div>
-                <div class="vsc-ribbon-sub">Authors retain full rights</div>
-            </div>
-            <div class="vsc-ribbon-divider"></div>
-            <div class="vsc-ribbon-stat">
-                {if $currentJournal->getData('onlineIssn') || $currentJournal->getData('printIssn')}
-                    <div class="vsc-ribbon-val">{$currentJournal->getData('onlineIssn')|default:$currentJournal->getData('printIssn')|escape}</div>
-                    <div class="vsc-ribbon-label">ISSN</div>
-                    <div class="vsc-ribbon-sub">Registered Publication</div>
-                {else}
-                    <div class="vsc-ribbon-val">Crossref</div>
-                    <div class="vsc-ribbon-label">Permanent DOIs</div>
-                    <div class="vsc-ribbon-sub">Registered Metadata</div>
-                {/if}
-            </div>
-            <div class="vsc-ribbon-divider"></div>
-            <div class="vsc-ribbon-stat">
-                <div class="vsc-ribbon-val">Single-Blind</div>
-                <div class="vsc-ribbon-label">Peer Review</div>
-                <div class="vsc-ribbon-sub">COPE Compliant &bull; Ethical</div>
-            </div>
-        </div>
-    </section>
 
     <!-- ================================================================= -->
-    <!-- 3. MAIN PORTAL CONTENT WRAPPER                                    -->
+    <!-- MAIN CONTENT CONTAINER                                            -->
     <!-- ================================================================= -->
-    <div class="vsc-portal-container">
+    <div class="veridica-main-container">
 
-        {if $journalDescription}
-        <section class="vsc-about-snippet">
-            <div class="vsc-about-snippet-inner">
-                <span class="vsc-section-eyebrow">Aims &amp; Scope</span>
-                <div class="vsc-about-snippet-text">{$journalDescription|strip_unsafe_html}</div>
+        <!-- ============================================================= -->
+        <!-- 2. BROWSE RESEARCH BY DISCIPLINE                              -->
+        <!-- ============================================================= -->
+        <section class="veridica-section" id="discipline-section" aria-labelledby="head-discipline">
+            <h2 id="head-discipline" class="veridica-section-title">Browse research by discipline</h2>
+
+            <!-- 5 Discipline Cards Row -> Each maps to live indexed articles/issues -->
+            <div class="veridica-discipline-grid">
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search" op="search"}?query=Autonomous" class="veridica-discipline-card">
+                    <span class="veridica-disc-title">Autonomous AI &amp; Alignment</span>
+                    <span class="veridica-disc-bar"></span>
+                </a>
+
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search" op="search"}?query=Genomic" class="veridica-discipline-card">
+                    <span class="veridica-disc-title">Biomedical Informatics &amp; Genomics</span>
+                    <span class="veridica-disc-bar"></span>
+                </a>
+
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search" op="search"}?query=Quantum" class="veridica-discipline-card">
+                    <span class="veridica-disc-title">Quantum Computing &amp; Architecture</span>
+                    <span class="veridica-disc-bar"></span>
+                </a>
+
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search" op="search"}?query=Cryptographic" class="veridica-discipline-card">
+                    <span class="veridica-disc-title">Post-Quantum Cryptography</span>
+                    <span class="veridica-disc-bar"></span>
+                </a>
+
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="archive"}" class="veridica-discipline-card">
+                    <span class="veridica-disc-title">All Veridica Volumes</span>
+                    <span class="veridica-disc-bar"></span>
+                </a>
+            </div>
+
+            <!-- Divider Line -->
+            <div class="veridica-divider-row">
+                <span class="veridica-divider-line"></span>
+                <span class="veridica-divider-text">&ndash; OR explore &ndash;</span>
+                <span class="veridica-divider-line"></span>
+            </div>
+
+            <!-- 4 Exploration Outlined Pill Cards -->
+            <div class="veridica-explore-grid">
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}#open-access" class="veridica-explore-card">
+                    <span>Diamond Open Access Policy</span>
+                </a>
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="archive"}" class="veridica-explore-card">
+                    <span>Volume &amp; Issue Archive</span>
+                </a>
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="current"}" class="veridica-explore-card">
+                    <span>Current Published Issue</span>
+                </a>
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search"}" class="veridica-explore-card">
+                    <span>Advanced Article &amp; Author Search</span>
+                </a>
             </div>
         </section>
-        {/if}
 
-        <!-- 3A. FEATURED CURRENT ISSUE & LATEST RESEARCH SECTION -->
-        <section class="vsc-issue-section" id="current-issue">
-            <div class="vsc-section-header">
-                <div>
-                    <span class="vsc-section-eyebrow">Latest Volume &amp; Issue</span>
-                    <h2 class="vsc-section-title">
-                        {if $issue}
-                            {$issueSeries|escape|default:$issue->getIssueIdentification()|escape}
-                        {else}
-                            Current Issue
-                        {/if}
-                    </h2>
-                </div>
-                <div class="vsc-header-actions">
-                    <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="archive"}" class="vsc-btn-outline-sm">
-                        <i class="fas fa-archive"></i> View Past Issues Archive
+
+        <!-- ============================================================= -->
+        <!-- 3. VERIDICA OPEN ACCESS PROMINENT BANNER                      -->
+        <!-- ============================================================= -->
+        <section class="veridica-oa-banner" id="open-access-banner" aria-label="Veridica Open Access">
+            <div class="veridica-oa-content">
+                <h2 class="veridica-oa-heading">Veridica Open Access</h2>
+                <p class="veridica-oa-subheading">Veridica empowers researchers, librarians and readers through:</p>
+                <ul class="veridica-oa-bullets">
+                    <li>Zero-APC Diamond Open Access publishing with CC BY 4.0 copyright retention</li>
+                    <li>Permanent Crossref DOI registration and OAI-PMH repository harvesting</li>
+                    <li>Comprehensive author templates, double-blind peer review, and global discoverability</li>
+                </ul>
+                <div class="veridica-oa-action">
+                    <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}#open-access" class="veridica-btn-navy">
+                        Learn More
                     </a>
                 </div>
             </div>
 
-            {* Issue Theme & Synopsis Banner *}
-            {if $issue}
-                <div class="vsc-issue-synopsis-card">
-                    <div class="vsc-synopsis-content">
-                        <div class="vsc-synopsis-meta">
-                            <span class="vsc-syn-pill vsc-pill-vol">
-                                <i class="fas fa-bookmark"></i> {$issueSeries|escape|default:$issue->getIssueIdentification()|escape}
-                            </span>
-                            {if $issue->getDatePublished()}
-                                <span class="vsc-syn-pill vsc-pill-date">
-                                    <i class="far fa-calendar-alt"></i> Published {$issue->getDatePublished()|date_format:$dateFormatShort}
-                                </span>
-                            {/if}
-                            <span class="vsc-syn-pill vsc-pill-oa">
-                                <i class="fas fa-lock-open"></i> 100% Diamond Open Access
-                            </span>
-                            <span class="vsc-syn-pill vsc-pill-peer">
-                                <i class="fas fa-shield-alt"></i> Double-Blind Peer Reviewed
-                            </span>
-                        </div>
-                        {if $issue->hasDescription()}
-                            <p class="vsc-synopsis-desc">
-                                {$issue->getLocalizedDescription()|strip_unsafe_html}
-                            </p>
-                        {/if}
-                    </div>
-                    <div class="vsc-synopsis-actions">
-                        <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="view" path=$issue->getBestIssueId()}" class="vsc-btn-issue-view">
-                            <i class="fas fa-book-open"></i> Full Issue TOC &rarr;
-                        </a>
-                    </div>
+            <div class="veridica-oa-graphic-col" aria-hidden="true">
+                <div class="veridica-lock-card">
+                    <svg width="90" height="90" viewBox="0 0 24 24" fill="none" class="veridica-lock-svg">
+                        <path d="M7 11V7a5 5 0 0 1 9.9-1" stroke="#E8C97A" stroke-width="2.6" stroke-linecap="round"/>
+                        <rect x="4" y="11" width="16" height="11" rx="2.5" fill="#001F3F" stroke="#C9A84C" stroke-width="1.2"/>
+                        <path d="M8.5 16.5L10.5 18.5L15.5 13.5" stroke="#E8C97A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
                 </div>
-            {/if}
+            </div>
+        </section>
 
-            {* Articles Section Header *}
-            <div class="vsc-articles-section-header">
+
+        <!-- ============================================================= -->
+        <!-- 4. INFORMATION FOR (6 ICON CARDS GRID)                        -->
+        <!-- ============================================================= -->
+        <section class="veridica-section" aria-labelledby="head-information-for">
+            <h2 id="head-information-for" class="veridica-section-title">Information for</h2>
+
+            <div class="veridica-info-grid">
+                <!-- 1. Authors -->
+                <div class="veridica-info-card">
+                    <div class="veridica-info-icon">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="#003366">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </svg>
+                    </div>
+                    <h3 class="veridica-info-card-title">Authors</h3>
+                    <p class="veridica-info-card-desc">
+                        Formatting requirements, Word and LaTeX starter templates, double-blind anonymization rules, and our online manuscript submission portal.
+                    </p>
+                    <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="submissions"}" class="veridica-info-card-link">
+                        Author Guidelines &amp; Submissions &rarr;
+                    </a>
+                </div>
+
+                <!-- 2. Editors -->
+                <div class="veridica-info-card">
+                    <div class="veridica-info-icon">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="#003366">
+                            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                        </svg>
+                    </div>
+                    <h3 class="veridica-info-card-title">Editors</h3>
+                    <p class="veridica-info-card-desc">
+                        Meet the Editor-in-Chief, discipline Section Editors, and international advisory masthead upholding COPE editorial independence.
+                    </p>
+                    <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="editorialMasthead"}" class="veridica-info-card-link">
+                        Editorial Board &amp; Masthead &rarr;
+                    </a>
+                </div>
+
+                <!-- 3. Reviewers -->
+                <div class="veridica-info-card">
+                    <div class="veridica-info-icon">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="#003366">
+                            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="veridica-info-card-title">Reviewers</h3>
+                    <p class="veridica-info-card-desc">
+                        Learn about Veridica's four-stage double-blind peer review protocol, automated similarity screening, and ethical confidentiality standards.
+                    </p>
+                    <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}#peer-review" class="veridica-info-card-link">
+                        Peer Review Guidelines &rarr;
+                    </a>
+                </div>
+
+                <!-- 4. Societies & Partners -->
+                <div class="veridica-info-card">
+                    <div class="veridica-info-icon">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="#003366">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="veridica-info-card-title">Aims &amp; Scope</h3>
+                    <p class="veridica-info-card-desc">
+                        Explore our four core scientific pillars spanning AI alignment, biomedical informatics, quantum information, and societal computing.
+                    </p>
+                    <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}" class="veridica-info-card-link">
+                        Explore Aims &amp; Scope &rarr;
+                    </a>
+                </div>
+
+                <!-- 5. Librarians -->
+                <div class="veridica-info-card">
+                    <div class="veridica-info-icon">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="#003366">
+                            <path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-5-7L2 6v2h19V6l-9-3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="veridica-info-card-title">Librarians</h3>
+                    <p class="veridica-info-card-desc">
+                        View e-ISSN / p-ISSN catalog identifiers, CLOCKSS and PKP PN preservation commitments, and OAI-PMH harvesting endpoints.
+                    </p>
+                    <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}#journal-metadata" class="veridica-info-card-link">
+                        Institutional Metadata &amp; OAI-PMH &rarr;
+                    </a>
+                </div>
+
+                <!-- 6. Editorial Office -->
+                <div class="veridica-info-card">
+                    <div class="veridica-info-icon">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="#003366">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                        </svg>
+                    </div>
+                    <h3 class="veridica-info-card-title">Editorial Inquiries</h3>
+                    <p class="veridica-info-card-desc">
+                        Contact department editors regarding manuscript tracking, special issue proposals, galley proofs, or technical submission support.
+                    </p>
+                    <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="contact"}" class="veridica-info-card-link">
+                        Contact Editorial Office &rarr;
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================================= -->
+        <!-- 5. REAL CURRENT ISSUE ARTICLES (VERIDICA ARTICLE STREAM)      -->
+        <!-- ============================================================= -->
+        <section class="veridica-section" id="current-articles" aria-labelledby="head-current-articles">
+            <div class="veridica-section-header-row">
                 <div>
-                    <span class="vsc-section-eyebrow">Peer-Reviewed Manuscripts</span>
-                    <h3 class="vsc-articles-main-title">Articles in This Issue</h3>
+                    <h2 id="head-current-articles" class="veridica-section-title" style="margin-bottom: 4px;">
+                        Latest Published Research
+                    </h2>
+                    <p class="veridica-section-subtitle">
+                        {if $issue}
+                            {$issueSeries|escape|default:$issue->getIssueIdentification()|escape} &bull; Diamond Open Access &bull; Peer-Reviewed
+                        {else}
+                            Peer-Reviewed Academic Articles in Current Volume
+                        {/if}
+                    </p>
                 </div>
                 <div>
-                    <span class="vsc-articles-count-pill"><i class="fas fa-certificate"></i> Verified Scholarly Publications</span>
+                    <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="archive"}" class="veridica-btn-outline">
+                        View Past Issues &rarr;
+                    </a>
                 </div>
             </div>
 
-            {* Clean, Non-Duplicated Academic Article Stream *}
             {if $publishedSubmissions}
-                <div class="vsc-article-cards-list">
+                <div class="veridica-articles-list">
                     {foreach name=sections from=$publishedSubmissions item=section}
                         {if $section.articles}
                             {foreach from=$section.articles item=article}
-                                {include file="frontend/objects/article_summary.tpl" heading="h3"}
+                                {assign var=publication value=$article->getCurrentPublication()}
+                                {assign var=articlePath value=$publication->getData('urlPath')|default:$article->getId()}
+
+                                <article class="veridica-article-item">
+                                    <div class="veridica-art-badge-row">
+                                        <span class="veridica-badge-type">{if $section.title}{$section.title|escape}{else}RESEARCH ARTICLE{/if}</span>
+                                        <span class="veridica-badge-oa"><i class="fas fa-lock-open"></i> OPEN ACCESS</span>
+                                        {if $publication->getData('pages')}
+                                            <span class="veridica-art-meta-tag">pp. {$publication->getData('pages')|escape}</span>
+                                        {/if}
+                                        {if $publication->getData('datePublished')}
+                                            <span class="veridica-art-meta-tag">Published {$publication->getData('datePublished')|date_format:$dateFormatShort}</span>
+                                        {/if}
+                                    </div>
+
+                                    <h3 class="veridica-art-title">
+                                        <a href="{url page="article" op="view" path=$articlePath}">
+                                            {$publication->getLocalizedTitle(null, 'html')|strip_unsafe_html}
+                                        </a>
+                                    </h3>
+
+                                    {if $publication->getData('authors')}
+                                        <div class="veridica-art-authors">
+                                            {foreach from=$publication->getData('authors') item=author name=authLoop}
+                                                <span class="veridica-author-name">
+                                                    {$author->getFullName()|escape}
+                                                    {if $author->getData('orcid')}
+                                                        <a href="{$author->getData('orcid')|escape}" target="_blank" rel="noopener" class="veridica-orcid-icon" title="ORCID iD">
+                                                            <i class="fab fa-orcid"></i>
+                                                        </a>
+                                                    {/if}
+                                                </span>{if !$smarty.foreach.authLoop.last}, {/if}
+                                            {/foreach}
+                                        </div>
+                                    {/if}
+
+                                    {if $publication->getLocalizedData('abstract')}
+                                        <p class="veridica-art-abstract">
+                                            {$publication->getLocalizedData('abstract')|strip_tags|truncate:260:"...":false|escape}
+                                        </p>
+                                    {/if}
+
+                                    <div class="veridica-art-actions-row">
+                                        <div class="veridica-art-galleys">
+                                            {if $publication->getData('galleys')}
+                                                {foreach from=$publication->getData('galleys') item=galley}
+                                                    {if $galley->isPdfGalley()}
+                                                        <a class="veridica-galley-btn veridica-btn-pdf" href="{url page="article" op="view" path=$articlePath|to_array:$galley->getBestGalleyId()}">
+                                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                                            <span>PDF</span>
+                                                        </a>
+                                                    {else}
+                                                        <a class="veridica-galley-btn veridica-btn-html" href="{url page="article" op="view" path=$articlePath|to_array:$galley->getBestGalleyId()}">
+                                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                                            <span>{$galley->getGalleyLabel()|escape}</span>
+                                                        </a>
+                                                    {/if}
+                                                {/foreach}
+                                            {/if}
+                                        </div>
+
+                                        <a href="{url page="article" op="view" path=$articlePath}" class="veridica-read-link">
+                                            <span>Full Article Details</span> &rarr;
+                                        </a>
+                                    </div>
+                                </article>
                             {/foreach}
                         {/if}
                     {/foreach}
                 </div>
+            {else}
+                <div class="veridica-article-item">
+                    <p class="veridica-art-abstract" style="margin: 0;">No articles are published in the current issue yet. Browse the <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="archive"}">Issue Archive</a> to view past volumes.</p>
+                </div>
             {/if}
         </section>
 
-        <!-- 3B. AUTHOR & REVIEWER ACTION SPLIT GATEWAY -->
-        <section class="vsc-gateways-section">
-            <div class="vsc-gateway-card vsc-gateway-author">
-                <div class="vsc-gateway-content">
-                    <span class="vsc-gateway-badge">For Researchers &amp; Authors</span>
-                    <h3 class="vsc-gateway-title">Publish Your Next Research Paper</h3>
-                    <p class="vsc-gateway-desc">
-                        Experience transparent peer review, Diamond Open Access distribution with zero APC author fees, and permanent Crossref DOI indexing.
-                    </p>
-                    <ul class="vsc-gateway-perks">
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 100% Diamond Open Access — zero APCs, authors retain full copyright</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Permanent Crossref DOI registration &amp; ORCID auto-sync on acceptance</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Rigorous single-blind peer review by qualified international reviewers</li>
-                    </ul>
-                    <div class="vsc-gateway-actions">
-                        <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="submissions"}" class="vsc-btn-gold">
-                            Submit Manuscript &rarr;
-                        </a>
-                        <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="submissions"}#authorGuidelines" class="vsc-gateway-link">
-                            Author Guidelines &amp; LaTeX Templates
+
+        <!-- ============================================================= -->
+        <!-- 6. YOU MIGHT BE INTERESTED IN (4 FEATURE CARDS)               -->
+        <!-- ============================================================= -->
+        <section class="veridica-section" aria-labelledby="head-interested">
+            <h2 id="head-interested" class="veridica-section-title">You might be interested in</h2>
+
+            <div class="veridica-interested-grid">
+                <!-- Card 1: Current Issue -->
+                <div class="veridica-card-vertical">
+                    <div class="veridica-card-header-icon">
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="#001F3F">
+                            <path d="M4 9v6h4l5 5V4L8 9H4zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                        </svg>
+                    </div>
+                    <div class="veridica-card-body">
+                        <h3 class="veridica-card-heading">{if $issue}{$issue->getIssueIdentification()|escape}{else}Current Issue Now Published{/if}</h3>
+                        <p class="veridica-card-text">
+                            Explore the full table of contents featuring peer-reviewed papers in autonomous AI alignment, single-cell genomics, and post-quantum security.
+                        </p>
+                    </div>
+                    <div class="veridica-card-footer">
+                        <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="current"}" class="veridica-card-btn">
+                            Browse Current Issue
                         </a>
                     </div>
                 </div>
-            </div>
 
-            <div class="vsc-gateway-card vsc-gateway-reviewer">
-                <div class="vsc-gateway-content">
-                    <span class="vsc-gateway-badge">For Academics &amp; Scholars</span>
-                    <h3 class="vsc-gateway-title">Join Our Peer Review Community</h3>
-                    <p class="vsc-gateway-desc">
-                        Contribute your expertise to rigorously evaluate frontier scientific discoveries. Receive verified reviewer recognition and editorial board opportunities.
-                    </p>
-                    <ul class="vsc-gateway-perks">
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#003366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Official verified peer review recognition for promotion dossiers</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#003366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Streamlined online review dashboard with 1-click evaluation</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#003366" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Direct pathway to Section Editor and Editorial Board roles</li>
-                    </ul>
-                    <div class="vsc-gateway-actions">
-                        <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="contact"}" class="vsc-btn-navy">
-                            Register as Reviewer &rarr;
+                <!-- Card 2: Editorial Ethics & Masthead -->
+                <div class="veridica-card-vertical">
+                    <div class="veridica-card-header-icon">
+                        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#001F3F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="24" cy="22" r="5" fill="#001F3F"/>
+                            <path d="M12 38c0-5.5 5.5-9 12-9s12 3.5 12 9" />
+                            <path d="M7 21a17 17 0 0 1 34 0" />
+                            <circle cx="9" cy="21" r="3.5" fill="#C9A84C" stroke="none"/>
+                            <rect x="33" y="17" width="7" height="7" rx="1" fill="#C9A84C" stroke="none"/>
+                            <circle cx="24" cy="7" r="3.5" fill="#C9A84C" stroke="none"/>
+                        </svg>
+                    </div>
+                    <div class="veridica-card-body">
+                        <h3 class="veridica-card-heading">Editorial Governance &amp; COPE Ethics</h3>
+                        <p class="veridica-card-text">
+                            &bull; Meet the <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="editorialMasthead"}">International Editorial Board &amp; Section Editors</a>.<br><br>
+                            &bull; Review our <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}#peer-review">double-blind peer review &amp; similarity check protocols</a>.
+                        </p>
+                    </div>
+                    <div class="veridica-card-footer">
+                        <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="editorialMasthead"}" class="veridica-card-btn">
+                            View Editorial Masthead
                         </a>
-                        <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="editorialTeam"}" class="vsc-gateway-link">
-                            View Editorial Board
+                    </div>
+                </div>
+
+                <!-- Card 3: Manuscript Templates & Guidelines -->
+                <div class="veridica-card-vertical">
+                    <div class="veridica-card-header-icon">
+                        <svg width="44" height="44" viewBox="0 0 48 48" fill="#001F3F">
+                            <path d="M22 10.5V36.5c-4.2-1.3-9-1.3-13.5 0V10.5c4.5-1.3 9.3-1.3 13.5 0zm4 0V36.5c4.2-1.3 9-1.3 13.5 0V10.5c-4.5-1.3-9.3-1.3-13.5 0z" fill="none" stroke="#001F3F" stroke-width="3.5" stroke-linejoin="round"/>
+                            <path d="M12 18h7M12 24h7M12 30h5M29 18h7M29 24h7M29 30h5" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="veridica-card-body">
+                        <h3 class="veridica-card-heading">Author Preparation &amp; Templates</h3>
+                        <p class="veridica-card-text">
+                            Download official Word (.docx), LaTeX/Overleaf (.zip), and APA 7th CSL citation styles, and review our 5-phase submission lifecycle.
+                        </p>
+                    </div>
+                    <div class="veridica-card-footer">
+                        <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="submissions"}#templates" class="veridica-card-btn">
+                            Get Manuscript Templates
                         </a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Veridica Profile -->
+                <div class="veridica-card-vertical">
+                    <div class="veridica-card-header-icon">
+                        <svg width="44" height="44" viewBox="0 0 48 48" fill="#001F3F">
+                            <rect x="30" y="8" width="3" height="32" fill="#001F3F"/>
+                            <polygon points="33,9 43,14 33,19" fill="#C9A84C"/>
+                            <circle cx="19" cy="14" r="5" fill="#001F3F"/>
+                            <path d="M14 23h10l2 8h-4v9h-4v-9h-2l-2-8z" fill="#001F3F"/>
+                        </svg>
+                    </div>
+                    <div class="veridica-card-body">
+                        <h3 class="veridica-card-heading">Veridica Researcher Profile</h3>
+                        <p class="veridica-card-text">
+                            &bull; Submit new manuscripts and monitor editorial review decisions in real time.<br><br>
+                            &bull; Connect your ORCID iD, manage reviewer assignments, and update notification preferences.
+                        </p>
+                    </div>
+                    <div class="veridica-card-footer">
+                        {if $isUserLoggedIn}
+                            <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="submissions"}" class="veridica-card-btn">
+                                Open Submission Dashboard
+                            </a>
+                        {else}
+                            <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="login"}" class="veridica-card-btn">
+                                Sign in / Create Profile
+                            </a>
+                        {/if}
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3C. SCHOLARLY PUBLISHING STANDARDS & DIGITAL INFRASTRUCTURE -->
-        <section class="vsc-indexing-seals-section">
-            <div class="vsc-seals-header">
-                <span class="vsc-seals-title">SCHOLARLY STANDARDS &amp; SCIENTIFIC INFRASTRUCTURE</span>
-            </div>
-            <div class="vsc-seals-row">
-                <div class="vsc-seal-item">
-                    <span class="vsc-seal-badge">CROSSREF</span>
-                    <span class="vsc-seal-desc">Permanent DOI Registration</span>
-                </div>
-                <div class="vsc-seal-item">
-                    <span class="vsc-seal-badge">ORCID</span>
-                    <span class="vsc-seal-desc">Author Attribution &amp; Verification</span>
-                </div>
-                <div class="vsc-seal-item">
-                    <span class="vsc-seal-badge">OPEN ACCESS</span>
-                    <span class="vsc-seal-desc">CC-BY 4.0 Diamond Model</span>
-                </div>
-                <div class="vsc-seal-item">
-                    <span class="vsc-seal-badge">COPE COMPLIANT</span>
-                    <span class="vsc-seal-desc">Committee on Publication Ethics</span>
-                </div>
-                <div class="vsc-seal-item">
-                    <span class="vsc-seal-badge">PKP PN</span>
-                    <span class="vsc-seal-desc">Long-Term Digital Preservation</span>
-                </div>
+
+        <!-- ============================================================= -->
+        <!-- 7. JOURNAL TOOLS & REPOSITORY ACCESS (ALL CLICKABLE LINKS)    -->
+        <!-- ============================================================= -->
+        <section class="veridica-section" aria-labelledby="head-also-veridica">
+            <h2 id="head-also-veridica" class="veridica-section-title">Journal tools &amp; repository access</h2>
+
+            <div class="veridica-also-grid">
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="current"}" class="veridica-also-item">
+                    <h3 class="veridica-also-title">Current Issue TOC</h3>
+                    <p class="veridica-also-sub">Full table of contents &amp; galleys</p>
+                </a>
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="issue" op="archive"}" class="veridica-also-item">
+                    <h3 class="veridica-also-title">Past Issue Archive</h3>
+                    <p class="veridica-also-sub">Browse all published volumes</p>
+                </a>
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="search"}" class="veridica-also-item">
+                    <h3 class="veridica-also-title">Article Search Console</h3>
+                    <p class="veridica-also-sub">Filter by keyword, author &amp; date</p>
+                </a>
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="submissions"}#templates" class="veridica-also-item">
+                    <h3 class="veridica-also-title">Author Templates</h3>
+                    <p class="veridica-also-sub">Word, LaTeX &amp; CSL citation packs</p>
+                </a>
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="editorialMasthead"}" class="veridica-also-item">
+                    <h3 class="veridica-also-title">Editorial Masthead</h3>
+                    <p class="veridica-also-sub">Board members &amp; section editors</p>
+                </a>
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="oai"}?verb=Identify" target="_blank" rel="noopener" class="veridica-also-item">
+                    <h3 class="veridica-also-title">OAI-PMH Harvesting</h3>
+                    <p class="veridica-also-sub">Machine-readable XML metadata</p>
+                </a>
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="privacy"}" class="veridica-also-item">
+                    <h3 class="veridica-also-title">Privacy &amp; Governance</h3>
+                    <p class="veridica-also-sub">GDPR, DPDP &amp; manuscript secrecy</p>
+                </a>
+                <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="contact"}" class="veridica-also-item">
+                    <h3 class="veridica-also-title">Editorial Helpdesk</h3>
+                    <p class="veridica-also-sub">Direct inquiry &amp; support office</p>
+                </a>
             </div>
         </section>
 
-    </div><!-- .vsc-portal-container -->
+    </div><!-- .veridica-main-container -->
 
 </div><!-- .veridica-portal-root -->
 
-<!-- ========================================================================= -->
-<!-- SCOPUS / SAGE COMPREHENSIVE STYLING & INTERACTION SCRIPT                  -->
-<!-- ========================================================================= -->
 <style>
 {literal}
-:root {
-    --v-navy: #003366;
-    --v-navy-dark: #002244;
-    --v-gold: #C9A84C;
-    --v-gold-dark: #A68428;
-    --v-gold-light: #F9F5EC;
-    --v-slate: #1E293B;
-    --v-slate-light: #F8FAFC;
-    --v-border: #E2E8F0;
-    --v-border-dark: #CBD5E1;
-    --v-text-main: #0F172A;
-    --v-text-muted: #64748B;
-    --v-bg-page: #FCFAF7;
-    --v-card-bg: #FFFFFF;
-    --v-radius: 8px;
-    --v-radius-lg: 12px;
-    --v-shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-    --v-shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
-    --v-shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
-}
-
-/* Full Width Breakout on Homepage */
-body.pkp_page_index .pkp_structure_main,
-.pkp_structure_main:has(.veridica-portal-root) {
-    max-width: 100% !important;
-    width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    float: none !important;
-    border: none !important;
-}
-body.pkp_page_index .pkp_structure_main::before,
-body.pkp_page_index .pkp_structure_main::after,
-.pkp_structure_main:has(.veridica-portal-root)::before,
-.pkp_structure_main:has(.veridica-portal-root)::after {
-    display: none !important;
-    content: none !important;
-}
-
 .veridica-portal-root {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: var(--v-text-main);
-    background-color: #FAF8F5;
-    min-height: 100vh;
-    overflow-x: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    color: var(--v-text) !important;
+    background-color: #FFFFFF !important;
+    overflow-x: hidden !important;
+    -webkit-font-smoothing: antialiased !important;
 }
 
-/* ========================================================================= */
-/* 1. HERO DISCOVERY SECTION                                                 */
-/* ========================================================================= */
-.vsc-hero-discovery {
-    background: linear-gradient(180deg, #FFFFFF 0%, #F5F1EA 100%);
-    border-bottom: 1px solid #E8DEC8;
-    padding: 56px clamp(24px, 5vw, 48px) 48px;
-    text-align: center;
+/* 1. VERIDICA HERO DISCOVERY (NAVY & GOLD PALETTE) */
+.veridica-hero-discovery {
+    background: radial-gradient(circle at 82% 28%, rgba(201, 168, 76, 0.22) 0%, transparent 55%), linear-gradient(135deg, #001428 0%, #002244 45%, #003366 80%, #0B4F8A 100%);
+    padding: 56px 24px 64px;
     position: relative;
-}
-
-.vsc-hero-container {
-    max-width: 1140px;
-    margin: 0 auto;
-}
-
-.vsc-prestige-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(0, 51, 102, 0.06);
-    border: 1px solid rgba(0, 51, 102, 0.15);
-    color: var(--v-navy);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    padding: 6px 16px;
-    border-radius: 50px;
-    margin-bottom: 20px;
-    text-transform: uppercase;
-}
-
-.vsc-badge-dot {
-    width: 7px;
-    height: 7px;
-    background: var(--v-gold);
-    border-radius: 50%;
-    display: inline-block;
-}
-
-.vsc-badge-issn {
-    background: var(--v-navy);
-    color: #FFFFFF;
-    font-size: 10px;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 10px;
-    margin-left: 4px;
-}
-
-.vsc-hero-title {
-    font-family: 'Cormorant Garamond', 'Lora', Georgia, serif;
-    font-size: 3.2rem;
-    font-weight: 700;
-    color: #18233C;
-    line-height: 1.15;
-    margin: 0 0 16px;
-    letter-spacing: -0.01em;
-}
-
-.veridica-portal-root .vsc-hero-tagline,
-.vsc-hero-discovery .vsc-hero-tagline,
-.vsc-hero-tagline {
-    font-size: 1.15rem !important;
-    color: #5C5248 !important;
-    max-width: 760px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    margin-top: 0 !important;
-    margin-bottom: 36px !important;
-    line-height: 1.6 !important;
-    text-align: center !important;
-    display: block !important;
-}
-
-/* ========================================================================= */
-/* SCOPUS SEARCH HUB                                                         */
-/* ========================================================================= */
-.vsc-search-hub {
-    background: #FFFFFF;
-    border: 1px solid #E2D9C8;
-    border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(44, 36, 29, 0.08);
-    padding: 16px 20px;
-    text-align: left;
-    max-width: 960px;
-    margin: 0 auto;
-}
-
-.vsc-search-tabs {
-    display: flex;
-    gap: 8px;
-    border-bottom: 1px solid #ECE4D4;
-    padding-bottom: 12px;
-    margin-bottom: 16px;
-}
-
-.vsc-search-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 16px;
-    border-radius: 6px;
-    border: none;
-    background: transparent;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #64748B;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.vsc-search-tab:hover {
-    color: var(--v-navy);
-    background: rgba(0, 51, 102, 0.04);
-}
-
-.vsc-search-tab.active {
-    background: var(--v-navy);
-    color: #FFFFFF;
-}
-
-.vsc-search-input-wrap {
-    display: flex;
-    align-items: center;
-    border: 2px solid #D6C9A8;
-    border-radius: 8px;
     overflow: hidden;
-    background: #FFFFFF;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.vsc-search-input-wrap:focus-within {
-    border-color: var(--v-navy);
-    box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.12);
+.veridica-hero-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
 }
 
-.vsc-search-field-select-wrap {
-    background: #F8F5EE;
-    border-right: 1px solid #E2D9C8;
+.veridica-hero-left {
+    flex: 1;
+    max-width: 640px;
+    z-index: 2;
 }
 
-.vsc-field-select {
-    border: none;
-    background: transparent;
-    padding: 14px 14px;
-    font-size: 13px;
-    font-weight: 600;
-    color: #2C241D;
-    cursor: pointer;
-    outline: none;
+.veridica-hero-headline {
+    color: #FFFFFF;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    line-height: 1.15;
+    margin: 0 0 28px 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.25);
 }
 
-.vsc-search-input-inner {
+.veridica-search-box-form {
+    max-width: 580px;
+}
+
+.veridica-search-box-wrap {
     display: flex;
     align-items: center;
-    flex: 1;
-    padding: 0 14px;
-    gap: 10px;
+    background: #FFFFFF;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0, 18, 38, 0.35);
+    border: 1px solid rgba(201, 168, 76, 0.3);
 }
 
-.vsc-search-input {
+.veridica-search-input {
+    flex: 1;
     border: none;
     outline: none;
-    width: 100%;
-    font-size: 15px;
+    padding: 16px 20px;
+    font-size: 15.5px;
     color: #1E293B;
-    padding: 14px 0;
     background: transparent;
 }
 
-.vsc-search-btn {
-    background: var(--v-navy);
-    color: #FFFFFF;
+.veridica-search-input::placeholder {
+    color: #94A3B8;
+}
+
+.veridica-search-submit {
+    background: var(--v-gold);
     border: none;
-    padding: 14px 28px;
-    font-size: 14.5px;
-    font-weight: 700;
+    padding: 16px 22px;
     cursor: pointer;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
     transition: background 0.15s ease;
 }
 
-.vsc-search-btn:hover {
-    background: #002244;
+.veridica-search-submit:hover {
+    background: var(--v-gold-light);
 }
 
-.vsc-search-subbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 14px;
-    font-size: 12.5px;
-    color: #64748B;
-    flex-wrap: wrap;
-    gap: 12px;
+.veridica-search-sublinks {
+    margin-top: 12px;
 }
 
-.vsc-quick-tags {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.vsc-quick-label {
+.veridica-adv-search-link {
+    color: var(--v-gold-light);
+    font-size: 13.5px;
     font-weight: 600;
-    color: #475569;
-}
-
-.vsc-tag-pill {
-    background: #F1ECE1;
-    border: 1px solid #E0D5BE;
-    color: #2C241D;
-    font-size: 11.5px;
-    font-weight: 500;
-    padding: 3px 10px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.vsc-tag-pill:hover {
-    background: var(--v-navy);
-    color: #FFFFFF;
-    border-color: var(--v-navy);
-}
-
-.vsc-adv-link {
-    color: var(--v-navy);
-    font-weight: 600;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.vsc-adv-link:hover {
     text-decoration: underline;
-    color: var(--v-gold-dark);
+    text-underline-offset: 3px;
+    opacity: 0.95;
+    transition: opacity 0.15s ease, color 0.15s ease;
 }
 
-/* ========================================================================= */
-/* 2. RESEARCH METRICS RIBBON                                                */
-/* ========================================================================= */
-.vsc-metrics-ribbon {
-    background: #FFFFFF;
-    border-bottom: 1px solid #E8DEC8;
-    padding: 24px clamp(24px, 5vw, 48px);
-    box-shadow: 0 2px 10px rgba(44, 36, 29, 0.04);
+.veridica-adv-search-link:hover {
+    color: #FFFFFF;
+    opacity: 1;
 }
 
-.vsc-ribbon-grid {
-    max-width: 1200px;
-    margin: 0 auto;
+.veridica-hero-right {
+    flex: 0 0 360px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    text-align: center;
-    flex-wrap: wrap;
-    gap: 16px;
+    z-index: 1;
 }
 
-.vsc-ribbon-stat {
-    flex: 1;
-    min-width: 140px;
+.veridica-iso-svg {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    filter: drop-shadow(0 14px 32px rgba(0, 18, 38, 0.4));
 }
 
-.vsc-ribbon-val {
-    font-family: 'Cormorant Garamond', 'Lora', Georgia, serif;
-    font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+/* MAIN LAYOUT WRAPPER */
+.veridica-main-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+}
+
+.veridica-section {
+    margin-bottom: 64px;
+}
+
+.veridica-section-title {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 28px;
     font-weight: 700;
     color: var(--v-navy);
-    line-height: 1.15;
-    margin-bottom: 4px;
+    margin: 0 0 24px 0;
+    letter-spacing: -0.4px;
 }
 
-.vsc-ribbon-val.vsc-gold {
-    color: #B38622;
-}
-
-.vsc-unit {
-    font-size: 1.1rem;
-    font-weight: 600;
-    font-family: 'Inter', sans-serif;
-}
-
-.vsc-ribbon-label {
-    font-size: 13px;
-    font-weight: 700;
-    color: #1E293B;
-    margin-bottom: 2px;
-}
-
-.vsc-ribbon-sub {
-    font-size: 11px;
-    color: #64748B;
-}
-
-.vsc-ribbon-divider {
-    width: 1px;
-    height: 48px;
-    background: #E8DEC8;
-}
-
-/* ========================================================================= */
-/* 3. PORTAL CONTAINER & SECTIONS                                            */
-/* ========================================================================= */
-.vsc-portal-container {
-    max-width: 1220px;
-    margin: 0 auto;
-    padding: 48px clamp(24px, 5vw, 48px) 64px;
-}
-
-.vsc-section-header {
+.veridica-section-header-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     margin-bottom: 24px;
-    border-bottom: 2px solid #E8DEC8;
+    border-bottom: 2px solid var(--v-border-light);
     padding-bottom: 12px;
 }
 
-.vsc-section-eyebrow {
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #B38622;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 4px;
-}
-
-.vsc-section-title {
-    font-family: 'Cormorant Garamond', 'Lora', Georgia, serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: #18233C;
+.veridica-section-subtitle {
+    font-size: 13.5px;
+    color: var(--v-text-muted);
     margin: 0;
+    font-weight: 500;
 }
 
-.vsc-header-link {
+/* 2. BROWSE RESEARCH BY DISCIPLINE */
+.veridica-discipline-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.veridica-discipline-card {
+    background: #FFFFFF;
+    border: 1px solid var(--v-border);
+    border-radius: 4px;
+    padding: 24px 16px;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: var(--v-card-shadow);
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 84px;
+}
+
+.veridica-discipline-card:hover {
+    border-color: var(--v-gold);
+    box-shadow: var(--v-hover-shadow);
+    transform: translateY(-2px);
+}
+
+.veridica-disc-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--v-text);
+    line-height: 1.35;
+}
+
+.veridica-disc-bar {
+    width: 32px;
+    height: 3px;
+    background: var(--v-navy);
+    border-radius: 2px;
+    margin-top: 12px;
+    transition: width 0.2s ease, background 0.2s ease;
+}
+
+.veridica-discipline-card:hover .veridica-disc-bar {
+    width: 48px;
+    background: var(--v-gold);
+}
+
+.veridica-divider-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 28px 0;
+    gap: 16px;
+}
+
+.veridica-divider-line {
+    flex: 1;
+    height: 1px;
+    background: #E2E8F0;
+}
+
+.veridica-divider-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--v-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.veridica-explore-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.veridica-explore-card {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 16px 20px;
+    text-align: center;
+    text-decoration: none;
     font-size: 13.5px;
     font-weight: 600;
     color: var(--v-navy);
-    text-decoration: none;
+    box-shadow: var(--v-card-shadow);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
 }
 
-.vsc-header-link:hover {
-    text-decoration: underline;
+.veridica-explore-card:hover {
+    border-color: var(--v-gold);
+    background: #F8FAFC;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 31, 63, 0.08);
 }
 
-/* About Snippet (When Journal Description is Configured) */
-.vsc-about-snippet {
-    background: #FFFFFF;
-    border: 1px solid #E2D9C8;
-    border-radius: var(--v-radius-lg);
-    padding: 28px 32px;
-    margin-bottom: 44px;
-    box-shadow: var(--v-shadow-sm);
-}
-
-.vsc-about-snippet-inner {
-    max-width: 900px;
-}
-
-.vsc-about-snippet-text {
-    font-size: 15px;
-    color: #475569;
-    line-height: 1.7;
-}
-
-/* ========================================================================= */
-/* CURRENT ISSUE & SPOTLIGHT CARD (SCOPUS CARD STYLE)                        */
-/* ========================================================================= */
-.vsc-issue-section {
-    margin-bottom: 56px;
-}
-
-.vsc-spotlight-card {
-    background: #FFFFFF;
-    border: 1px solid #D6C9A8;
-    border-left: 5px solid var(--v-gold);
-    border-radius: var(--v-radius-lg);
-    padding: 32px;
-    box-shadow: var(--v-shadow);
-    margin-bottom: 32px;
-    transition: box-shadow 0.2s ease;
-}
-
-.vsc-spotlight-card:hover {
-    box-shadow: var(--v-shadow-lg);
-}
-
-.vsc-spotlight-header {
+/* 3. VERIDICA OPEN ACCESS BANNER */
+.veridica-oa-banner {
+    background: #F8F9FA;
+    border: 1px solid var(--v-border);
+    border-radius: 8px;
+    padding: 40px 48px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-    gap: 8px;
+    gap: 40px;
+    margin-bottom: 64px;
+    box-shadow: var(--v-card-shadow);
 }
 
-.vsc-spotlight-badges {
+.veridica-oa-content {
+    flex: 1;
+    max-width: 620px;
+}
+
+.veridica-oa-heading {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--v-navy);
+    margin: 0 0 12px 0;
+    letter-spacing: -0.4px;
+}
+
+.veridica-oa-subheading {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--v-text);
+    margin: 0 0 16px 0;
+}
+
+.veridica-oa-bullets {
+    list-style: disc;
+    padding-left: 20px;
+    margin: 0 0 24px 0;
+    font-size: 14.5px;
+    color: var(--v-text-muted);
+    line-height: 1.8;
+}
+
+.veridica-btn-navy {
+    background: var(--v-navy);
+    color: #FFFFFF !important;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 30px;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    border: 1px solid var(--v-gold);
+    transition: all 0.15s ease;
+}
+
+.veridica-btn-navy:hover {
+    background: var(--v-navy-dark);
+    box-shadow: 0 4px 12px rgba(0, 31, 63, 0.25);
+    color: var(--v-gold-light) !important;
+}
+
+.veridica-oa-graphic-col {
+    flex: 0 0 280px;
+    display: flex;
+    justify-content: center;
+}
+
+.veridica-lock-card {
+    background: linear-gradient(135deg, #001F3F 0%, #003366 100%);
+    width: 220px;
+    height: 140px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 31, 63, 0.28);
+    border: 1px solid rgba(201, 168, 76, 0.4);
 }
 
-.vsc-badge-oa {
-    background: rgba(179, 134, 34, 0.12);
-    color: #8C6614;
-    font-size: 11px;
+/* 4. INFORMATION FOR */
+.veridica-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.veridica-info-card {
+    background: #FFFFFF;
+    border: 1px solid var(--v-border);
+    border-radius: 6px;
+    padding: 28px 24px;
+    box-shadow: var(--v-card-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+}
+
+.veridica-info-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--v-hover-shadow);
+    border-color: var(--v-gold);
+}
+
+.veridica-info-icon {
+    margin-bottom: 16px;
+}
+
+.veridica-info-card-title {
+    font-size: 18px;
     font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 4px;
+    color: var(--v-text);
+    margin: 0 0 10px 0;
+}
+
+.veridica-info-card-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--v-text-muted);
+    margin: 0 0 18px 0;
+    flex: 1;
+}
+
+.veridica-info-card-link {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--v-blue-accent);
+    text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    border: 1px solid rgba(179, 134, 34, 0.25);
+    transition: gap 0.15s ease, color 0.15s ease;
 }
 
-.vsc-badge-type {
-    background: rgba(0, 51, 102, 0.08);
+.veridica-info-card-link:hover {
+    text-decoration: underline;
+    color: var(--v-gold-dark);
+    gap: 6px;
+}
+
+/* 5. VERIDICA ARTICLE STREAM */
+.veridica-articles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.veridica-article-item {
+    background: #FFFFFF;
+    border: 1px solid var(--v-border);
+    border-radius: 6px;
+    padding: 26px 28px;
+    box-shadow: var(--v-card-shadow);
+    transition: all 0.2s ease;
+}
+
+.veridica-article-item:hover {
+    box-shadow: var(--v-hover-shadow);
+    border-color: #CBD5E1;
+}
+
+.veridica-art-badge-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.veridica-badge-type {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
     color: var(--v-navy);
+    background: var(--v-blue-light);
+    padding: 3px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+}
+
+.veridica-badge-oa {
     font-size: 11px;
     font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 4px;
+    color: #059669;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    padding: 3px 8px;
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
 }
 
-.vsc-badge-license {
-    background: #F1ECE1;
-    color: #475569;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4px 8px;
-    border-radius: 4px;
-}
-
-.vsc-doi-tag {
-    font-size: 12px;
-    font-family: monospace;
+.veridica-art-meta-tag {
+    font-size: 12.5px;
     color: #64748B;
-    background: #F8FAFC;
-    padding: 4px 8px;
-    border-radius: 4px;
-    border: 1px solid #E2E8F0;
+    font-weight: 500;
 }
 
-.vsc-spotlight-title {
-    font-family: 'Cormorant Garamond', 'Lora', Georgia, serif;
-    font-size: 1.85rem;
+.veridica-art-title {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 22px;
     font-weight: 700;
-    margin: 0 0 12px;
-    line-height: 1.25;
+    line-height: 1.35;
+    margin: 0 0 10px 0;
 }
 
-.vsc-spotlight-title a {
-    color: #18233C;
+.veridica-art-title a {
+    color: var(--v-navy);
     text-decoration: none;
     transition: color 0.15s ease;
 }
 
-.vsc-spotlight-title a:hover {
-    color: var(--v-navy);
-    text-decoration: underline;
+.veridica-art-title a:hover {
+    color: var(--v-blue-accent);
 }
 
-.vsc-spotlight-authors {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13.5px;
-    color: #475569;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
+.veridica-art-authors {
+    font-size: 14px;
+    color: #334155;
+    margin-bottom: 12px;
+    font-weight: 500;
 }
 
-.vsc-author {
-    font-weight: 600;
-    color: #1E293B;
+.veridica-author-name {
     display: inline-flex;
     align-items: center;
     gap: 4px;
 }
 
-.vsc-orcid-badge {
-    background: #A6CE39;
-    color: #FFFFFF;
-    font-size: 9px;
-    font-weight: 800;
-    padding: 1px 4px;
-    border-radius: 3px;
-    display: inline-block;
+.veridica-orcid-icon {
+    color: #A6CE39;
+    font-size: 13px;
+    text-decoration: none;
 }
 
-.vsc-author-sep {
-    color: #CBD5E1;
-}
-
-.vsc-affiliation {
-    color: #64748B;
-    font-style: italic;
-    font-size: 12.5px;
-}
-
-.vsc-spotlight-abstract {
+.veridica-art-abstract {
     font-size: 14.5px;
-    color: #334155;
     line-height: 1.65;
-    margin: 0 0 24px;
+    color: #475569;
+    margin: 0 0 18px 0;
 }
 
-.vsc-spotlight-footer {
+.veridica-art-actions-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1px solid #EFEAE0;
-    padding-top: 16px;
     flex-wrap: wrap;
-    gap: 16px;
-}
-
-.vsc-spotlight-metrics {
-    display: flex;
     gap: 12px;
-    flex-wrap: wrap;
+    border-top: 1px solid #F1F5F9;
+    padding-top: 14px;
 }
 
-.vsc-metric-pill {
-    background: #F8F5EE;
-    color: #475569;
+.veridica-art-galleys {
+    display: flex;
+    gap: 8px;
+}
+
+.veridica-galley-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 12px;
-    font-weight: 600;
-    padding: 6px 12px;
+    font-weight: 700;
+    padding: 6px 14px;
     border-radius: 4px;
-    border: 1px solid #E2D9C8;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.vsc-spotlight-actions {
-    display: flex;
-    gap: 10px;
-}
-
-.vsc-btn-primary-sm, .vsc-btn-outline-sm {
-    padding: 9px 18px;
-    border-radius: 6px;
-    font-size: 13.5px;
-    font-weight: 600;
     text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     transition: all 0.15s ease;
 }
 
-.vsc-btn-primary-sm {
-    background: var(--v-navy);
+.veridica-btn-pdf {
+    background: #FEF2F2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+}
+
+.veridica-btn-pdf:hover {
+    background: #B91C1C;
     color: #FFFFFF;
 }
 
-.vsc-btn-primary-sm:hover {
-    background: #002244;
+.veridica-btn-html {
+    background: var(--v-blue-light);
+    color: var(--v-blue-accent);
+    border: 1px solid #BFDBFE;
 }
 
-.vsc-btn-outline-sm {
-    background: transparent;
-    color: var(--v-navy);
-    border: 1px solid var(--v-navy);
-}
-
-.vsc-btn-outline-sm:hover {
-    background: rgba(0, 51, 102, 0.06);
-}
-
-.vsc-toc-wrapper {
-    margin-top: 24px;
-}
-
-.vsc-toc-heading {
-    font-family: 'Lora', Georgia, serif;
-    font-size: 18px;
-    font-weight: 700;
-    color: #18233C;
-    margin: 0 0 16px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #E2D9C8;
-}
-
-/* ========================================================================= */
-/* 4. AUTHOR & REVIEWER SPLIT GATEWAYS (SAGE STYLE)                          */
-/* ========================================================================= */
-.vsc-gateways-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-bottom: 56px;
-}
-
-.vsc-gateway-card {
-    border-radius: var(--v-radius-lg);
-    padding: 36px;
-    box-shadow: var(--v-shadow);
-    border: 1px solid #E0D5C1;
-    position: relative;
-    overflow: hidden;
-}
-
-.vsc-gateway-author {
-    background: linear-gradient(135deg, #FFFFFF 0%, #FBF7EE 100%);
-    border-top: 4px solid var(--v-gold);
-}
-
-.vsc-gateway-reviewer {
-    background: linear-gradient(135deg, #FFFFFF 0%, #EEF4F9 100%);
-    border-top: 4px solid var(--v-navy);
-}
-
-.vsc-gateway-badge {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 8px;
-    color: #64748B;
-}
-
-.vsc-gateway-title {
-    font-family: 'Cormorant Garamond', 'Lora', Georgia, serif;
-    font-size: 1.85rem;
-    font-weight: 700;
-    color: #18233C;
-    margin: 0 0 12px;
-}
-
-.vsc-gateway-desc {
-    font-size: 14px;
-    color: #475569;
-    line-height: 1.6;
-    margin: 0 0 20px;
-}
-
-.vsc-gateway-perks {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.vsc-gateway-perks li {
-    font-size: 13.5px;
-    color: #334155;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.vsc-gateway-actions {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-
-.vsc-btn-gold {
-    background: #C9A84C;
-    color: #002244;
-    padding: 12px 24px;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 4px 12px rgba(201, 168, 76, 0.3);
-    transition: all 0.15s ease;
-}
-
-.vsc-btn-gold:hover {
-    background: #B38622;
+.veridica-btn-html:hover {
+    background: var(--v-blue-accent);
     color: #FFFFFF;
-    transform: translateY(-2px);
 }
 
-.vsc-btn-navy {
-    background: var(--v-navy);
-    color: #FFFFFF;
-    padding: 12px 24px;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 4px 12px rgba(0, 51, 102, 0.25);
-    transition: all 0.15s ease;
-}
-
-.vsc-btn-navy:hover {
-    background: #002244;
-    transform: translateY(-2px);
-}
-
-.vsc-gateway-link {
+.veridica-read-link {
     font-size: 13px;
     font-weight: 600;
-    color: #475569;
+    color: var(--v-navy);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.veridica-read-link:hover {
+    color: var(--v-gold-dark);
     text-decoration: underline;
 }
 
-.vsc-gateway-link:hover {
+.veridica-btn-outline {
+    border: 1px solid var(--v-navy);
     color: var(--v-navy);
+    background: transparent;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s ease;
 }
 
-/* ========================================================================= */
-/* 5. INDEXING SEALS BAR                                                     */
-/* ========================================================================= */
-.vsc-indexing-seals-section {
-    background: #FFFFFF;
-    border: 1px solid #E2D9C8;
-    border-radius: var(--v-radius-lg);
-    padding: 24px 32px;
-    text-align: center;
+.veridica-btn-outline:hover {
+    background: var(--v-navy);
+    color: #FFFFFF;
 }
 
-.vsc-seals-header {
-    margin-bottom: 16px;
-}
-
-.vsc-seals-title {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: #64748B;
-}
-
-.vsc-seals-row {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    flex-wrap: wrap;
+/* 6. YOU MIGHT BE INTERESTED IN */
+.veridica-interested-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
 
-.vsc-seal-item {
+.veridica-card-vertical {
+    background: #FFFFFF;
+    border: 1px solid var(--v-border);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: var(--v-card-shadow);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 4px;
+    justify-content: space-between;
+    transition: all 0.2s ease;
 }
 
-.vsc-seal-badge {
-    font-family: 'Cinzel', serif, Georgia;
+.veridica-card-vertical:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--v-hover-shadow);
+    border-color: var(--v-gold);
+}
+
+.veridica-card-header-icon {
+    background: var(--v-blue-light);
+    padding: 32px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.veridica-card-body {
+    padding: 24px 20px 20px;
+    flex: 1;
+}
+
+.veridica-card-heading {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--v-text);
+    margin: 0 0 12px 0;
+    line-height: 1.35;
+}
+
+.veridica-card-text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--v-text-muted);
+    margin: 0;
+}
+
+.veridica-card-text a {
+    color: var(--v-navy);
+    text-decoration: underline;
+}
+
+.veridica-card-footer {
+    padding: 0 20px 24px;
+}
+
+.veridica-card-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    border: 1px solid var(--v-navy);
+    background: transparent;
+    color: var(--v-navy);
+    padding: 9px 12px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    box-sizing: border-box;
+}
+
+.veridica-card-btn:hover {
+    background: var(--v-navy);
+    color: #FFFFFF;
+}
+
+/* 7. JOURNAL TOOLS & REPOSITORY ACCESS (ALL LINK CARDS) */
+.veridica-also-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.veridica-also-item {
+    display: block;
+    background: #FFFFFF;
+    border: 1px solid var(--v-border);
+    border-radius: 4px;
+    padding: 20px 18px;
+    box-shadow: var(--v-card-shadow);
+    transition: all 0.2s ease;
+    text-align: center;
+    text-decoration: none;
+}
+
+.veridica-also-item:hover {
+    border-color: var(--v-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0, 31, 63, 0.1);
+}
+
+.veridica-also-title {
     font-size: 15px;
     font-weight: 700;
     color: var(--v-navy);
-    letter-spacing: 0.08em;
+    margin: 0 0 4px 0;
 }
 
-.vsc-seal-desc {
-    font-size: 11px;
-    color: #64748B;
+.veridica-also-sub {
+    font-size: 12px;
+    color: var(--v-text-muted);
+    margin: 0;
 }
 
-/* Responsive Breakpoints */
+/* RESPONSIVE BREAKPOINTS */
 @media (max-width: 1024px) {
-    .vsc-disciplines-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .vsc-gateways-section {
-        grid-template-columns: 1fr;
-    }
+    .veridica-discipline-grid { grid-template-columns: repeat(3, 1fr); }
+    .veridica-explore-grid { grid-template-columns: repeat(2, 1fr); }
+    .veridica-interested-grid { grid-template-columns: repeat(2, 1fr); }
+    .veridica-also-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 768px) {
-    .vsc-hero-title {
-        font-size: 2.2rem;
-    }
-    .vsc-ribbon-grid {
-        flex-direction: column;
-        gap: 16px;
-    }
-    .vsc-ribbon-divider {
-        display: none;
-    }
-    .vsc-search-input-wrap {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    .vsc-search-field-select-wrap {
-        border-right: none;
-        border-bottom: 1px solid #E2D9C8;
-    }
-    .vsc-search-btn {
-        width: 100%;
-        justify-content: center;
-    }
-    .vsc-spotlight-footer {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    .vsc-spotlight-actions {
-        width: 100%;
-        justify-content: space-between;
-    }
+    .veridica-hero-inner { flex-direction: column; text-align: center; gap: 24px; }
+    .veridica-hero-left { max-width: 100%; }
+    .veridica-hero-headline { font-size: 30px; }
+    .veridica-hero-right { display: none; }
+    .veridica-discipline-grid { grid-template-columns: 1fr; }
+    .veridica-explore-grid { grid-template-columns: 1fr; }
+    .veridica-oa-banner { flex-direction: column; padding: 24px; text-align: center; }
+    .veridica-oa-bullets { text-align: left; }
+    .veridica-info-grid { grid-template-columns: 1fr; }
+    .veridica-interested-grid { grid-template-columns: 1fr; }
+    .veridica-also-grid { grid-template-columns: 1fr; }
 }
 {/literal}
 </style>
-
-<!-- Interactive Scripts for Scopus Tab Switching & Trending Tag Filters -->
-<script>
-{literal}
-document.addEventListener('DOMContentLoaded', function() {
-    var searchTabs = document.querySelectorAll('.vsc-search-tab');
-    var queryInput = document.getElementById('vsc-query-input');
-    var fieldSelect = document.getElementById('vsc-field-select');
-    var tagPills = document.querySelectorAll('.vsc-tag-pill');
-    var searchForm = document.getElementById('vsc-search-form');
-
-    function updateInputName() {
-        var mode = fieldSelect.value;
-        if (mode === 'authors') {
-            queryInput.name = 'authors';
-        } else if (mode === 'title') {
-            queryInput.name = 'title';
-        } else if (mode === 'abstract') {
-            queryInput.name = 'abstract';
-        } else {
-            queryInput.name = 'query';
-        }
-    }
-
-    fieldSelect.addEventListener('change', updateInputName);
-    searchForm.addEventListener('submit', updateInputName);
-
-    // Scopus Tab Mode Switching
-    searchTabs.forEach(function(tab) {
-        tab.addEventListener('click', function() {
-            searchTabs.forEach(function(t) {
-                t.classList.remove('active');
-                t.setAttribute('aria-selected', 'false');
-            });
-            tab.classList.add('active');
-            tab.setAttribute('aria-selected', 'true');
-
-            var mode = tab.getAttribute('data-mode');
-            if (mode === 'authors') {
-                fieldSelect.value = 'authors';
-                queryInput.placeholder = 'Search by researcher name or 16-digit ORCID iD...';
-            } else if (mode === 'topics') {
-                fieldSelect.value = 'all';
-                queryInput.placeholder = 'Search by research topic, keywords, or title...';
-            } else {
-                fieldSelect.value = 'all';
-                queryInput.placeholder = 'Enter keywords, article title, DOI, or abstract...';
-            }
-            updateInputName();
-            queryInput.focus();
-        });
-    });
-
-    // Tag pills click -> populate and search
-    tagPills.forEach(function(pill) {
-        pill.addEventListener('click', function() {
-            var q = pill.getAttribute('data-query');
-            queryInput.value = q;
-            fieldSelect.value = 'all';
-            updateInputName();
-            searchForm.submit();
-        });
-    });
-});
-{/literal}
-</script>
 
 {include file="frontend/components/footer.tpl"}

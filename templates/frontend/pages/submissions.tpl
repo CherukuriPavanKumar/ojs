@@ -161,7 +161,7 @@
 		<aside class="v-page-sidebar-col">
 			
 			<!-- Template Downloads -->
-			<div class="v-side-info-card">
+			<div class="v-side-info-card" id="templates">
 				<h4 class="v-side-title"><i class="fas fa-file-download"></i> Manuscript Templates</h4>
 				<p>Use our official templates to ensure compliance with typesetting specifications:</p>
 				<div class="v-template-btn-group">

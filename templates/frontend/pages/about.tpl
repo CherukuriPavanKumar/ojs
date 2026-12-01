@@ -87,7 +87,7 @@
 			</section>
 
 			<!-- Section: Diamond Open Access Model -->
-			<section class="v-content-card">
+			<section class="v-content-card" id="open-access">
 				<div class="v-content-card-header">
 					<h2><i class="fas fa-lock-open"></i> Diamond Open Access Mandate</h2>
 				</div>
@@ -113,7 +113,7 @@
 			</section>
 
 			<!-- Section: Peer Review Process & Standards -->
-			<section class="v-content-card">
+			<section class="v-content-card" id="peer-review">
 				<div class="v-content-card-header">
 					<h2><i class="fas fa-shield-alt"></i> Editorial Integrity &amp; Peer Review</h2>
 				</div>
@@ -135,7 +135,7 @@
 		<!-- Right Information Sidebar -->
 		<aside class="v-page-sidebar-col">
 			
-			<div class="v-side-info-card">
+			<div class="v-side-info-card" id="journal-metadata">
 				<h4 class="v-side-title"><i class="fas fa-info-circle"></i> Journal Metadata</h4>
 				<dl class="v-meta-dl">
 					<dt>Electronic ISSN:</dt>
